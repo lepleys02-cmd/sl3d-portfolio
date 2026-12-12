@@ -15,6 +15,7 @@ import portrait from '../assets/about/portrait.jpg';
 
 // Curated best-of pieces (imported so astro:assets can size/optimise them).
 import drawnSheet from '../assets/archviz/04.jpg';
+import drawnSheetNl from '../assets/archviz/nl/04.jpg'; // same sheet, Dutch title border
 import renderedStreet from '../assets/archviz/01.jpg';
 import lakesideVeranda from '../assets/nubuiten/13.jpg';
 import norwayTerrace from '../assets/nubuiten/norway-terrace.jpg';
@@ -144,7 +145,7 @@ const homeItems: HomeItem[] = [
           lang={lang}
           title={ui.home.tiles.sheet.title}
           ratio="4 / 3"
-          image={drawnSheet}
+          image={lang === 'nl' ? drawnSheetNl : drawnSheet}
           alt={ui.home.tiles.sheet.alt}
           widths={[520, 900, 1400]}
           sizes="(max-width: 860px) 100vw, 46vw"

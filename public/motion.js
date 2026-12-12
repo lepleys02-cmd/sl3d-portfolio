@@ -120,7 +120,8 @@
     if (COARSE) return;
 
     // work-page galleries: no clipping wrapper in the markup — add one
-    $$('.gallery:not(.gallery--sheets) > figure > img').forEach(function (img) {
+    // (not round a drawing sheet: zoomed, it loses its title border)
+    $$('.gallery:not(.gallery--sheets) > figure:not(.is-sheet) > img').forEach(function (img) {
       if (img.dataset.m25f) return;
       img.dataset.m25f = '1';
       var frame = document.createElement('div');

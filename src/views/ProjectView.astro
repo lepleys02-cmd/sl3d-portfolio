@@ -38,9 +38,32 @@ const total = String(ring.length).padStart(2, '0');
 const allImages = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.jpg', {
   eager: true,
 });
-const projectImages = Object.entries(allImages)
-  .filter(([path]) => path.includes(`/assets/${project.slug}/`))
+// A drawing sheet carries its title border in the page's language: where
+// assets/<slug>/<lang>/<file> exists it stands in for assets/<slug>/<file>.
+// Language subfolders never add images of their own.
+const folder = `/assets/${project.slug}/`;
+const inFolder = Object.entries(allImages).filter(([path]) => path.includes(folder));
+const localized = new Map(
+  inFolder
+    .filter(([path]) => path.includes(`${folder}${lang}/`))
+    .map(([path, mod]) => [path.replace(`${folder}${lang}/`, folder), mod]),
+);
+const projectImages = inFolder
+  .filter(([path]) => !path.split(folder)[1].includes('/'))
+  .map(([path, mod]) => [path, localized.get(path) ?? mod] as const)
   .sort(([a], [b]) => a.localeCompare(b));
+// Drawing sheets (the files that have a language version) show whole: the
+// gallery's drift zoom would cut their title border off at the edges.
+const sheetFiles = new Set(
+  inFolder
+    .filter(([path]) => path.split(folder)[1].includes('/'))
+    .map(([path]) => path.split('/').pop()),
+);
+const sheetImages = new Set(
+  projectImages
+    .filter(([path]) => sheetFiles.has(path.split('/').pop()))
+    .map(([, mod]) => mod.default),
+);
 
 // Before/after pairing: pulled out of the normal gallery flow. `pairs` lets a
 // project be built entirely of comparisons; `process` is the one-pair case.
@@ -286,7 +309,7 @@ const fitRatio = (img: ImageMetadata) => `--fit-ratio: ${img.width} / ${img.heig
           <section class="gallery wrap" aria-label={ui.project.ariaGallery(project.title)}>
             {gallery.map((img, i) => (
               <figure
-                class:list={['reveal', { 'fit side-lines': isFullWidth(i) }]}
+                class:list={['reveal', { 'fit side-lines': isFullWidth(i), 'is-sheet': sheetImages.has(img) }]}
                 style={isFullWidth(i) ? fitRatio(img) : undefined}
               >
                 <Image
