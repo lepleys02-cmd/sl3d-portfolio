@@ -28,6 +28,11 @@ interface Props {
 
 const { lang = defaultLang } = Astro.props;
 const ui = t(lang);
+// The Dutch reel is the same cut with the Dutch title border on its three drawing sheets.
+const reel =
+  lang === 'nl'
+    ? { wide: '/video/hero-reel-v13-nl.mp4', narrow: '/video/hero-reel-v13-nl-720.mp4' }
+    : { wide: '/video/hero-reel-v13.mp4', narrow: '/video/hero-reel-v13-720.mp4' };
 const projects = getProjects(lang);
 const collections = getCollections(lang);
 
@@ -66,7 +71,7 @@ const homeItems: HomeItem[] = [
     slot="head"
     rel="preload"
     as="image"
-    href="/video/hero-reel-v12-poster.jpg"
+    href="/video/hero-reel-v13-poster.jpg"
     fetchpriority="high"
   />
   <main>
@@ -93,7 +98,7 @@ const homeItems: HomeItem[] = [
           preload="auto"
           width="1920"
           height="1080"
-          poster="/video/hero-reel-v12-poster.jpg"
+          poster="/video/hero-reel-v13-poster.jpg"
         >
           <!-- Rebuilt from the source stills at 60fps with an exact sub-pixel
                Ken Burns zoom. v4/v5 were composited with ffmpeg's zoompan,
@@ -117,10 +122,13 @@ const homeItems: HomeItem[] = [
                explosion films now use, so the shot matches them exactly rather
                than approximately. Do not re-add a grade here — the plate is set
                upstream in regrade_explosion_frames.py and would double up.
+               v13: the three drawing shots show the sheets on the SL3D title
+               border (same size, so the shot table is unchanged), and /nl
+               plays a cut built with --lang nl for the Dutch border.
                Phones get the 720p cut - browsers pick the first matching
                <source>, so the narrow query must come first. -->
-          <source src="/video/hero-reel-v12-720.mp4" type="video/mp4" media="(max-width: 720px)" />
-          <source src="/video/hero-reel-v12.mp4" type="video/mp4" />
+          <source src={reel.narrow} type="video/mp4" media="(max-width: 720px)" />
+          <source src={reel.wide} type="video/mp4" />
         </video>
       </div>
       <div class="reel-cap">

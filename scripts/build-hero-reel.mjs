@@ -31,6 +31,7 @@
 // Remember to `git add` the results — check:assets gates on git-tracking, not
 // on the files existing, because untracked assets never deploy.
 import { spawn, execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import sharp from 'sharp';
 import ffmpegPath from 'ffmpeg-static';
 
@@ -47,6 +48,10 @@ if (!VERSION) {
   process.exit(1);
 }
 const ONLY = flag('preset');
+// --lang nl: a shot uses src/assets/<slug>/nl/<file> where that exists (the
+// drawing sheets with the Dutch title border) and the files get an -nl suffix.
+const LANG = flag('lang');
+const TAG = LANG ? `-${LANG}` : '';
 
 // v8 shipped crf 20 / maxrate 7000k. v9 spends slightly more (crf 19, 8500k):
 // measured on v8, 9% of frame steps on the drawing shots exceeded 0.25px through
@@ -82,8 +87,13 @@ const SHOTS = [
   // story is unchanged; the poster (frame 0) changes with it. Crop composed
   // fresh for the square 2560x2560 source: slow push toward the seating area,
   // same zoom magnitude as the shot it replaces.
+  // v13: the three drawing shots (archviz/02, archviz/03, loftus-box/drawing)
+  // show the sheets on the SL3D title border. Those pictures run to the sheet
+  // edge, where the v12 ones had a white margin round the page line, so each
+  // crop is the v12 solve scaled by 1.082 and shifted: the border lands where
+  // the old page line sat, and the move is the same.
   { src: A + 'nubuiten/01.jpg',         cs: 0,   ce: 78,  a: 2,   b: 64,  s: { cw: 0.9850, x: 0.0080, y: 0.2150 },  e: { cw: 0.9000, x: 0.0520, y: 0.2580 } },
-  { src: A + 'archviz/02.jpg',          cs: 67,  ce: 144, a: 81,  b: 130, s: { cw: 1.2718, x: -0.1361, y: -0.0049 }, e: { cw: 1.2506, x: -0.1260, y: 0.0013 } },
+  { src: A + 'archviz/02.jpg',          cs: 67,  ce: 144, a: 81,  b: 130, s: { cw: 1.3762, x: -0.1881, y: -0.0343 }, e: { cw: 1.3533, x: -0.1772, y: -0.0276 } },
   { src: A + 'nubuiten/02.jpg',         cs: 133, ce: 210, a: 147, b: 196, s: { cw: 0.9828, x: 0.0081, y: 0.0982 },  e: { cw: 0.9299, x: 0.0345, y: 0.1130 } },
   // v10: shot 3 was a FROZEN GRAB of product-anim-02-v3.mp4 frame 51 (the
   // white-studio pod with bunting) — a decoded H.264 frame, intrinsically the
@@ -94,11 +104,11 @@ const SHOTS = [
   // full frame; the move is a slow zoom-OUT reveal of the exploded stack.
   // The old shot's `lv` levels fit was for that video grab only — dropped.
   { src: A + 'showreel/sussex-exploded.jpg', cs: 199, ce: 276, a: 213, b: 262, s: { cw: 0.9300, x: 0.0350, y: 0.0197 },  e: { cw: 0.9950, x: 0.0025, y: 0.0014 } },
-  { src: A + 'archviz/03.jpg',          cs: 265, ce: 342, a: 279, b: 328, s: { cw: 1.2735, x: -0.1369, y: -0.0054 }, e: { cw: 1.2496, x: -0.1248, y: 0.0014 } },
+  { src: A + 'archviz/03.jpg',          cs: 265, ce: 342, a: 279, b: 328, s: { cw: 1.3781, x: -0.1890, y: -0.0348 }, e: { cw: 1.3522, x: -0.1759, y: -0.0275 } },
   { src: A + 'park24-bulkheads/01.jpg', cs: 331, ce: 408, a: 345, b: 394, s: { cw: 0.9814, x: 0.0089, y: 0.0360 },  e: { cw: 0.9240, x: 0.0375, y: 0.0524 } },
   // Solved to no zoom (ncc 0.963, cw pinned at 1.0000) — kept static, as measured.
   { src: A + 'covers/archviz.jpg',      cs: 397, ce: 468, a: 411, b: 454, s: { cw: 1.0000, x: 0.0002, y: 0.0005 },  e: { cw: 1.0000, x: 0.0002, y: 0.0005 } },
-  { src: A + 'loftus-box/drawing.jpg',  cs: 457, ce: 534, a: 471, b: 520, s: { cw: 1.2748, x: -0.1381, y: -0.0047 }, e: { cw: 1.2495, x: -0.1251, y: 0.0023 } },
+  { src: A + 'loftus-box/drawing.jpg',  cs: 457, ce: 534, a: 471, b: 520, s: { cw: 1.3784, x: -0.1899, y: -0.0343 }, e: { cw: 1.3511, x: -0.1759, y: -0.0268 } },
   { src: A + 'loftus-box/03.jpg',       cs: 523, ce: 599, a: 537, b: 597, s: { cw: 0.9250, x: 0.0370, y: 0.0208 },  e: { cw: 0.9980, x: 0.0009, y: 0.0001 } },
 ];
 
@@ -119,6 +129,8 @@ for (const sh of SHOTS) {
   let input = sh.src;
   const frozen = /^@(.+):(\d+)$/.exec(sh.src);
   if (frozen) input = grabFrame(`public/video/${frozen[1]}.mp4`, Number(frozen[2]));
+  const local = sh.src.replace(/\/([^/]+)$/, `/${LANG}/$1`);
+  if (LANG && existsSync(local)) { input = local; console.error(`  ${LANG}: ${local}`); }
 
   const { data, info } = await sharp(input).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   if (sh.lv) {
@@ -287,11 +299,12 @@ async function build(preset, out) {
 
 for (const [name, preset] of Object.entries(PRESETS)) {
   if (ONLY && ONLY !== name) continue;
-  await build(preset, `public/video/hero-reel-${VERSION}${preset.suffix}.mp4`);
+  await build(preset, `public/video/hero-reel-${VERSION}${TAG}${preset.suffix}.mp4`);
 }
 
 // Poster = frame 0, so it stays valid unless the opening shot changes.
-if (!ONLY || ONLY === 'desktop') {
+// One poster serves every language: frame 0 is a render, not a sheet.
+if (!LANG && (!ONLY || ONLY === 'desktop')) {
   const poster = `public/video/hero-reel-${VERSION}-poster.jpg`;
   execFileSync(ffmpegPath, ['-hide_banner', '-loglevel', 'error', '-y',
     '-i', `public/video/hero-reel-${VERSION}.mp4`, '-frames:v', '1', '-q:v', '3', poster]);
