@@ -293,7 +293,6 @@ const homeItems: HomeItem[] = [
           sizes="(max-width: 720px) 40vw, 220px"
         />
         <div>
-          <p class="label label--accent">{ui.home.aboutKicker}</p>
           <blockquote set:html={ui.home.aboutQuote} />
           <a class="arrow-link" href={localizePath('/about', lang)}>{ui.home.aboutLink}</a>
         </div>
@@ -455,7 +454,6 @@ const homeItems: HomeItem[] = [
 
   .pull-quote :global(em) {
     font-style: normal;
-    color: var(--accent-ink);
   }
 
   .pull-quote figcaption {
@@ -599,7 +597,6 @@ const homeItems: HomeItem[] = [
   }
 
   .about-strip :global(em) {
-    color: var(--accent-ink);
     font-style: normal;
   }
 

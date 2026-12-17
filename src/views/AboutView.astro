@@ -38,7 +38,7 @@ const ui = t(lang);
         </div>
 
         <div class="skills reveal">
-          <p class="label label--accent">{ui.about.skillsKicker}</p>
+          <p class="label">{ui.about.skillsKicker}</p>
           {
             ui.about.skills.map((skill) => (
               <div class="skill-row">
@@ -53,7 +53,7 @@ const ui = t(lang);
 
     <section class="wrap reference" aria-label={ui.about.ariaReferences}>
       <div>
-        <p class="label label--accent reveal">{ui.about.referencesKicker}</p>
+        <p class="label reveal">{ui.about.referencesKicker}</p>
         <div class="reference-cards">
           {
             ui.about.testimonials.map((item) => (
@@ -105,8 +105,7 @@ const ui = t(lang);
   }
 
   .prose :global(strong) {
-    font-weight: 500;
-    color: var(--accent-ink);
+    font-weight: inherit;
   }
 
   .skills {

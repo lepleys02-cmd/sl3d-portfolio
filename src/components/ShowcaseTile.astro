@@ -162,15 +162,6 @@ const isMotion = resolvedKind === 'animation';
     transform: scale(1.035);
   }
 
-  .motion {
-    opacity: 0;
-    transition: opacity 500ms var(--ease-out);
-  }
-
-  .motion.is-live {
-    opacity: 1;
-  }
-
   /* Small motion badge, quiet — hairline pill, one accent tick. */
   .cue {
     position: absolute;
@@ -236,10 +227,6 @@ const isMotion = resolvedKind === 'animation';
     .frame img {
       transition: none;
     }
-    /* Poster stays; motion layer never fades in. */
-    .motion.is-live {
-      opacity: 0;
-    }
   }
 </style>
 
@@ -260,7 +247,6 @@ const isMotion = resolvedKind === 'animation';
     if (!('IntersectionObserver' in window)) {
       videos.forEach((v) => {
         v.dataset.wired = 'true';
-        v.classList.add('is-live');
         v.play().catch(() => {});
       });
       return;
@@ -271,8 +257,7 @@ const isMotion = resolvedKind === 'animation';
         for (const entry of entries) {
           const v = entry.target as HTMLVideoElement;
           if (entry.isIntersecting) {
-            v.classList.add('is-live');
-            v.play().catch(() => v.classList.remove('is-live'));
+            v.play().catch(() => {});
           } else {
             v.pause();
           }

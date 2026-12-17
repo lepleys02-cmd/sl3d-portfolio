@@ -9,7 +9,7 @@ import type { Lang } from './config';
  *    "(vertaald uit het Engels)" — a translated quote is no longer verbatim
  *    and should never be presented as if it were.
  *  - Anything with inline emphasis is stored as `…Html` and rendered with
- *    `set:html`, so the accent word can sit in a different place per language.
+ *    `set:html`, so the markup can sit in a different place per language.
  */
 export const ui = {
   en: {
@@ -228,12 +228,11 @@ export const ui = {
         },
         {
           title: 'Marketable',
-          text: 'Renders and animation finished to a high photorealistic standard, ready for online sales, showroom displays and marketing.',
+          text: 'Photorealistic renders and animation from the same 3D model, for webshops, showrooms and marketing.',
         },
       ],
 
       ariaAbout: 'About Sam Lepley',
-      aboutKicker: 'About',
       aboutQuote:
         'From construction management and design in South Africa to CAD mastery in the Netherlands. A leap most people wouldn’t take. <em>He who dares, wins.</em>',
       aboutLink: 'Read the full story',
@@ -258,7 +257,7 @@ export const ui = {
       skills: [
         {
           title: '3D Rendering',
-          text: 'High-quality, photorealistic 3D renders as well as 360° panoramic views, created with various 3D modelling software and render engines.',
+          text: 'Photorealistic 3D renders and 360° panoramic views, created with 3D modelling software and render engines.',
         },
         {
           title: '2D / 3D Floor Plans',
@@ -290,7 +289,7 @@ export const ui = {
       description:
         'Get in touch with Sam Lepley (SL3D) for 3D visualisation, CAD floor plans and product animation.',
       kicker: 'Contact',
-      headingHtml: 'Tell me what you’re <em>building</em>.',
+      headingHtml: 'Tell me what you’re building.',
       intro: 'Send a message or email directly. I usually reply within one working day.',
       emailBtn: 'Email',
       linkedinAria: 'Sam Lepley on LinkedIn',
@@ -306,7 +305,6 @@ export const ui = {
       ariaFacets: 'What this collection covers',
       ariaPipeline: 'Production pipeline',
       ariaBack: 'Back to work',
-      backLabel: 'All work',
       backName: 'Selected work',
       ariaProjects: (title: string) => `${title} projects`,
       aiStageNotes: [
@@ -383,7 +381,7 @@ export const ui = {
 
     notFound: {
       title: 'Page not found, Sam Lepley | SL3D',
-      description: 'This page doesn’t exist, but the work does. Back to SL3D.',
+      description: 'Page not found. Back to SL3D.',
       kicker: '404',
       heading: 'Nothing drawn here.',
       lede: 'This page doesn’t exist, or it moved. The work is still where it should be.',
@@ -427,7 +425,7 @@ export const ui = {
     },
 
     marquee: {
-      kicker: 'Gereedschap van het vak',
+      kicker: 'Software die ik gebruik',
       aria: 'Software waarmee ik werk',
     },
 
@@ -604,7 +602,7 @@ export const ui = {
       steps: [
         {
           title: 'Ingemeten',
-          text: 'Het begint met een briefing. Ik kom zelf ter plaatse en meet in, of werk vanuit tekeningen die de klant, leverancier, architect of interieurontwerper aanlevert, wat de maten maar kloppend maakt.',
+          text: 'Het begint met een briefing. Ik kom zelf ter plaatse en meet in, of werk vanuit tekeningen die de klant, leverancier, architect of interieurontwerper aanlevert, zolang de maten kloppen.',
         },
         {
           title: 'Gemodelleerd',
@@ -612,12 +610,11 @@ export const ui = {
         },
         {
           title: 'Verkoopbaar',
-          text: 'Renders en animaties afgewerkt op een hoog fotorealistisch niveau, klaar voor online verkoop, showroompresentaties en marketing.',
+          text: 'Fotorealistische renders en animaties uit hetzelfde 3D-model, voor webshops, showrooms en marketing.',
         },
       ],
 
       ariaAbout: 'Over Sam Lepley',
-      aboutKicker: 'Over',
       aboutQuote:
         'Van bouwmanagement en ontwerp in Zuid-Afrika tot CAD-vakmanschap in Nederland. Een sprong die de meeste mensen niet zouden wagen. <em>Wie durft, wint.</em>',
       aboutLink: 'Lees het hele verhaal',
@@ -642,7 +639,7 @@ export const ui = {
       skills: [
         {
           title: '3D-rendering',
-          text: 'Hoogwaardige, fotorealistische 3D-renders en 360°-panorama’s, gemaakt met uiteenlopende 3D-modelleersoftware en renderengines.',
+          text: 'Fotorealistische 3D-renders en 360°-panorama’s, gemaakt met 3D-modelleersoftware en renderengines.',
         },
         {
           title: '2D / 3D plattegronden',
@@ -674,7 +671,7 @@ export const ui = {
       description:
         'Neem contact op met Sam Lepley (SL3D) voor 3D-visualisatie, CAD-plattegronden en productanimatie.',
       kicker: 'Contact',
-      headingHtml: 'Vertel me wat je <em>bouwt</em>.',
+      headingHtml: 'Vertel me wat je bouwt.',
       intro: 'Stuur een bericht of mail direct. Ik reageer meestal binnen één werkdag.',
       emailBtn: 'E-mail',
       linkedinAria: 'Sam Lepley op LinkedIn',
@@ -690,7 +687,6 @@ export const ui = {
       ariaFacets: 'Wat deze collectie omvat',
       ariaPipeline: 'Productiepijplijn',
       ariaBack: 'Terug naar werk',
-      backLabel: 'Al het werk',
       backName: 'Geselecteerd werk',
       ariaProjects: (title: string) => `Projecten in ${title}`,
       aiStageNotes: [
@@ -767,7 +763,7 @@ export const ui = {
 
     notFound: {
       title: 'Pagina niet gevonden, Sam Lepley | SL3D',
-      description: 'Deze pagina bestaat niet, het werk wel. Terug naar SL3D.',
+      description: 'Pagina niet gevonden. Terug naar SL3D.',
       kicker: '404',
       heading: 'Hier is niets getekend.',
       lede: 'Deze pagina bestaat niet, of is verplaatst. Het werk staat nog gewoon waar het hoort.',

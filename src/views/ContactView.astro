@@ -81,11 +81,6 @@ const ui = t(lang);
     max-width: 12ch;
   }
 
-  .intro-col h1 :global(em) {
-    font-style: normal;
-    color: var(--accent-ink);
-  }
-
   .intro {
     color: var(--ink-soft);
     margin-top: 1.4rem;
@@ -124,7 +119,7 @@ const ui = t(lang);
 
   .linkedin-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(10, 102, 194, 0.28);
+    box-shadow: 0 6px 16px var(--linkedin-shadow);
   }
 
   .linkedin-btn:focus-visible {
@@ -163,7 +158,7 @@ const ui = t(lang);
     font: inherit;
     color: var(--ink);
     background: var(--paper);
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line-control);
     padding: 0.8rem 1rem;
     border-radius: 0;
     transition: border-color var(--duration-fast) ease;

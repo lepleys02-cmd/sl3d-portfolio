@@ -11,8 +11,12 @@
   --ink-soft: #63605a;
   --line: #e2e0d8;
   --line-strong: #c9c6bc;
+  /* A form field's edge: 3:1 against the paper it is filled with (WCAG 1.4.11). */
+  --line-control: #8f8b82;
   --accent: #c14a0a;
   --accent-ink: #a03c06;
+  --ink-wash: rgba(22, 21, 15, 0.06);
+  --linkedin-shadow: rgba(10, 102, 194, 0.28);
 
   /* Over a darkened picture (home hero): the paper for type and hairlines, the ink for the
      picture's shadow. Derived, so the hero follows the palette above. */

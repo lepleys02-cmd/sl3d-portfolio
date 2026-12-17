@@ -111,7 +111,7 @@ const fitRatio = (img: ImageMetadata) => `--fit-ratio: ${img.width} / ${img.heig
 >
   <main>
     <section class="project-hero wrap">
-      <p class="label label--accent project-meta reveal">
+      <p class="label project-meta reveal">
         {
           parent && (
             <a class="hub-back" href={localizePath(`/${parent.slug}`, lang)}>
@@ -180,13 +180,13 @@ const fitRatio = (img: ImageMetadata) => `--fit-ratio: ${img.width} / ${img.heig
         <section class="case wrap" aria-label={ui.project.ariaCase}>
           {project.brief && (
             <div class="reveal">
-              <p class="label label--accent">{ui.project.briefLabel}</p>
+              <p class="label">{ui.project.briefLabel}</p>
               <p>{project.brief}</p>
             </div>
           )}
           {project.approach && (
             <div class="reveal">
-              <p class="label label--accent">{ui.project.approachLabel}</p>
+              <p class="label">{ui.project.approachLabel}</p>
               <p>{project.approach}</p>
             </div>
           )}
@@ -690,12 +690,12 @@ const fitRatio = (img: ImageMetadata) => `--fit-ratio: ${img.width} / ${img.heig
 
   @media (max-width: 720px) {
     .gallery {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .case,
     .process-pair {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .gallery figure:nth-child(3n + 1) {
