@@ -284,6 +284,11 @@ const homeItems: HomeItem[] = [
 </Base>
 
 <style>
+  /* Straight under the hero: a quarter of the section rhythm above the heading, not the usual half. */
+  .showcase {
+    padding-top: max(2rem, calc(var(--space-section) / 4));
+  }
+
   /* ---------- Curated best-of mix ---------- */
   .showcase-lede {
     max-width: 46ch;

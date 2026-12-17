@@ -67,8 +67,6 @@ export const ui = {
       ariaIntro: 'Introduction',
       kicker: 'Sam Lepley, 3D visualisation and CAD specialist',
       tagline: 'Clarity you can build from.',
-      heroSub:
-        'Photorealistic 3D visualisation and 2D CAD drawings of buildings, interiors and products. Send a technical drawing and get images for your webshop or your client before anything is built.',
       selectedWorkLink: 'Selected work',
       heroContactBtn: 'Send me your drawing',
       ariaCarousel: 'carousel',
@@ -446,8 +444,6 @@ export const ui = {
       ariaIntro: 'Introductie',
       kicker: 'Sam Lepley, specialist in 3D-visualisatie en CAD',
       tagline: 'Helderheid waarop je kunt bouwen.',
-      heroSub:
-        'Fotorealistische 3D-visualisatie en 2D-CAD-tekeningen van gebouwen, interieurs en producten. Stuur een technische tekening en ontvang beelden voor je webshop of voor je klant, voordat er iets is gebouwd.',
       selectedWorkLink: 'Geselecteerd werk',
       heroContactBtn: 'Stuur me je tekening',
       ariaCarousel: 'carrousel',

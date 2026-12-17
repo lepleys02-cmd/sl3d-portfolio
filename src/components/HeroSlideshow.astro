@@ -208,9 +208,6 @@ const shown = await Promise.all(
       </div>
     </div>
   </div>
-  <div class="hero-foot wrap">
-    <p class="hero-sub">{ui.home.heroSub}</p>
-  </div>
 </section>
 
 <style>
@@ -481,18 +478,6 @@ const shown = await Promise.all(
   .hero-actions .btn:focus-visible {
     outline: 2px solid var(--h-fg);
     outline-offset: 2px;
-  }
-
-  .hero-foot {
-    padding-block: 1.1rem 0;
-  }
-
-  .hero-sub {
-    margin: 0;
-    max-width: 46rem;
-    font-size: 0.95rem;
-    color: var(--ink-soft);
-    text-wrap: pretty;
   }
 
   @media (prefers-reduced-motion: reduce) {
