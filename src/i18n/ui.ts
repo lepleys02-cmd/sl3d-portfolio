@@ -150,7 +150,7 @@ export const ui = {
       capApple: '5 Apple Road',
       capLife: 'Giving the product life',
       capAtmosphere: 'Adapting products to different atmospheric environments',
-      capPaint: 'Testing a paint scheme before a wall is painted',
+      capDrawnRooms: 'Interiors rebuilt from the drawing set',
       capAiEnhance: 'AI enhancements',
       capAiUpgrade: 'AI upgrades for past projects',
 
@@ -187,10 +187,10 @@ export const ui = {
           alt: 'Night render of an aluminium pergola with LED lighting on a timber deck, fjord and mountains behind',
           note: 'An imported aluminium pergola, with the content adapted for the Norwegian market.',
         },
-        training: {
-          title: 'Training room, red scheme',
-          alt: 'Office training room with white tables, a flip chart and red diagonal colour blocks on the walls, over dark green carpet',
-          note: 'A 2018 office restoration. The paint schemes were tested on screen so the client could choose before a wall was painted; in 2026 the model was furnished and rendered.',
+        kitchen: {
+          title: 'Kitchen, cove lighting',
+          alt: 'AI-upgraded render of a kitchen with dark cabinets, a marble breakfast bar with stools and a recessed LED ceiling cove',
+          note: 'A 2017 bulkhead design, measured, drawn and quoted room by room, brought back as a photoreal kitchen where the drawn details do the lighting.',
         },
         pergola: {
           title: 'Pergola courtyard, overcast',
@@ -533,7 +533,7 @@ export const ui = {
       capApple: '5 Apple Road',
       capLife: 'Het product tot leven brengen',
       capAtmosphere: 'Producten aanpassen aan verschillende sferen en omgevingen',
-      capPaint: 'Een schilderschema testen voordat er een wand geschilderd wordt',
+      capDrawnRooms: 'Interieurs herbouwd uit de tekeningenset',
       capAiEnhance: 'AI-verbeteringen',
       capAiUpgrade: 'AI-upgrades voor eerder werk',
 
@@ -570,10 +570,10 @@ export const ui = {
           alt: 'Nachtrender van een aluminium pergola met ledverlichting op een houten terras, met fjord en bergen erachter',
           note: 'Een geïmporteerde aluminium pergola, met de content aangepast aan de Noorse markt.',
         },
-        training: {
-          title: 'Trainingsruimte, rood schema',
-          alt: 'Trainingsruimte van een kantoor met witte tafels, een flip-over en rode diagonale kleurvlakken op de wanden, boven donkergroen tapijt',
-          note: 'Een kantoorrestauratie uit 2018. De schilderschema’s zijn op het scherm getest, zodat de klant kon kiezen voordat er een wand geschilderd werd; in 2026 is het model ingericht en gerenderd.',
+        kitchen: {
+          title: 'Keuken, koofverlichting',
+          alt: 'Met AI opgewaardeerde render van een keuken met donkere kasten, een marmeren bar met barkrukken en een verlaagde ledkoof',
+          note: 'Een koofontwerp uit 2017, ingemeten, getekend en per ruimte geoffreerd, teruggebracht als fotorealistische keuken waarin de getekende details het licht maken.',
         },
         pergola: {
           title: 'Pergola op een binnenplaats, bewolkt',
