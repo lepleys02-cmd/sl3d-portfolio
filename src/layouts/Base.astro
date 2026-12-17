@@ -12,10 +12,18 @@ interface Props {
   description: string;
   /** Hide the big footer CTA on pages that are themselves a CTA (contact). */
   compactFooter?: boolean;
+  /** No SL3D logo in the header: the home hero already carries the name. */
+  hideBrand?: boolean;
   lang?: Lang;
 }
 
-const { title, description, compactFooter = false, lang = defaultLang } = Astro.props;
+const {
+  title,
+  description,
+  compactFooter = false,
+  hideBrand = false,
+  lang = defaultLang,
+} = Astro.props;
 const meta = languages[lang];
 const site = Astro.site ?? new URL('https://sl3d.net');
 const canonical = new URL(withTrailingSlash(Astro.url.pathname), site);
@@ -138,7 +146,7 @@ const jsonLd = {
     {/* Above the sticky header so it scrolls away for good and the header
         still pins to the top of the viewport once it has. */}
     {lang === defaultLang && <LangHint lang={lang} />}
-    <Header currentPath={Astro.url.pathname} lang={lang} />
+    <Header currentPath={Astro.url.pathname} lang={lang} hideBrand={hideBrand} />
     <slot />
     <Footer compact={compactFooter} lang={lang} />
 

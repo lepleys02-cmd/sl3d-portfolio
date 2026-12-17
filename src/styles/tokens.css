@@ -14,6 +14,13 @@
   --accent: #c14a0a;
   --accent-ink: #a03c06;
 
+  /* Over a darkened picture (home hero): the paper for type and hairlines, the ink for the
+     picture's shadow. Derived, so the hero follows the palette above. */
+  --on-image: var(--paper);
+  --on-image-soft: color-mix(in srgb, var(--paper) 80%, transparent);
+  --on-image-line: color-mix(in srgb, var(--paper) 50%, transparent);
+  --image-shadow: color-mix(in srgb, var(--ink) 50%, transparent);
+
   /* Typography */
   --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;

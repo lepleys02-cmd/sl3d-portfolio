@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
+import HeroSlideshow from '../components/HeroSlideshow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CollectionCard from '../components/CollectionCard.astro';
 import ShowcaseTile from '../components/ShowcaseTile.astro';
@@ -28,11 +29,6 @@ interface Props {
 
 const { lang = defaultLang } = Astro.props;
 const ui = t(lang);
-// The Dutch reel is the same cut with the Dutch title border on its three drawing sheets.
-const reel =
-  lang === 'nl'
-    ? { wide: '/video/hero-reel-v14-nl.mp4', narrow: '/video/hero-reel-v14-nl-720.mp4' }
-    : { wide: '/video/hero-reel-v14.mp4', narrow: '/video/hero-reel-v14-720.mp4' };
 const projects = getProjects(lang);
 const collections = getCollections(lang);
 
@@ -64,80 +60,9 @@ const homeItems: HomeItem[] = [
 ];
 ---
 
-<Base title={ui.home.title} description={ui.home.description} lang={lang}>
-  <!-- The showreel poster is the first large thing on screen (the LCP image):
-       fetch it before anything else. -->
-  <link
-    slot="head"
-    rel="preload"
-    as="image"
-    href="/video/hero-reel-v14-poster.jpg"
-    fetchpriority="high"
-  />
+<Base title={ui.home.title} description={ui.home.description} lang={lang} hideBrand>
   <main>
-    <!-- Statement hero (UNStudio pattern): type first, image after -->
-    <section class="hero wrap" aria-label={ui.home.ariaIntro}>
-      <p class="label label--accent reveal">{ui.home.kicker}</p>
-      <h1 class="reveal">SL3D<sup class="brand-mark">&#9650;</sup></h1>
-      <div class="hero-row reveal">
-        <div>
-          <p>{ui.home.tagline}</p>
-          <p class="hero-sub">{ui.home.heroSub}</p>
-        </div>
-        <a class="arrow-link" href={localizePath('/#work', lang)}>{ui.home.selectedWorkLink}</a>
-      </div>
-    </section>
-
-    <section class="hero-media wrap reveal" aria-label={ui.home.ariaShowreel}>
-      <div class="reel">
-        <video
-          class="hero-video"
-          muted
-          loop
-          playsinline
-          preload="auto"
-          width="1920"
-          height="1080"
-          poster="/video/hero-reel-v14-poster.jpg"
-        >
-          <!-- Rebuilt from the source stills at 60fps with an exact sub-pixel
-               Ken Burns zoom. v4/v5 were composited with ffmpeg's zoompan,
-               whose crop window is computed in WHOLE pixels: on a slow zoom it
-               holds 3-4 frames then jumps, a ~0.5px sawtooth at 6-7Hz that read
-               as stutter and was glaring on the 2D drawings. v7 also resamples
-               with Lanczos-3 rather than a triangle filter, which had left the
-               reel looking soft and upscaled.
-               v9 swaps the opening shot: the reel used to open on an AI
-               regrade (ai-revival/after.jpg, painterly-soft) which made the
-               whole reel read as "AI-upscaled" from the first frame — and the
-               poster with it. It now opens on the pure-CGI nubuiten/01
-               garden room (~7x the measured texture detail), with a slightly
-               richer encode (crf 19 / maxrate 8500k) for the linework.
-               v10 replaces shot 3: the frozen product-anim video grab (the
-               softest source in the reel) gives way to the Sussex 2
-               exploded-view hero still, a native 4K render; v11 warm-graded that
-               still by eye (per-channel gains) so it sat with the other shots.
-               v12 drops that guesswork: the still is rebuilt from the render's
-               own alpha, compositing the product over the same paper plate the
-               explosion films now use, so the shot matches them exactly rather
-               than approximately. Do not re-add a grade here — the plate is set
-               upstream in regrade_explosion_frames.py and would double up.
-               v13: the three drawing shots show the sheets on the SL3D title
-               border (same size, so the shot table is unchanged), and /nl
-               plays a cut built with --lang nl for the Dutch border.
-               v14: the English sheets head their table REVISIONS, not
-               ITERATIONS. The Dutch files are the v13 cut, renamed.
-               Phones get the 720p cut - browsers pick the first matching
-               <source>, so the narrow query must come first. -->
-          <source src={reel.narrow} type="video/mp4" media="(max-width: 720px)" />
-          <source src={reel.wide} type="video/mp4" />
-        </video>
-      </div>
-      <div class="reel-cap">
-        <span class="label">{ui.home.showreel}</span>
-        <span class="reel-meta">{ui.home.showreelMeta}</span>
-      </div>
-    </section>
+    <HeroSlideshow lang={lang} />
 
     <!-- Curated best-of mix: drawn, rendered, moving -->
     <section class="section wrap showcase" id="showcase" aria-labelledby="showcase-heading">
@@ -359,86 +284,6 @@ const homeItems: HomeItem[] = [
 </Base>
 
 <style>
-  .hero {
-    padding-block: calc(var(--space-section) * 0.7) calc(var(--space-section) * 0.45);
-  }
-
-  .hero .label {
-    margin-bottom: 1.6rem;
-  }
-
-  .hero h1 {
-    font-size: var(--text-hero);
-    max-width: 12ch;
-  }
-
-  .hero h1 .brand-mark {
-    font-size: 0.32em;
-    color: var(--accent-ink);
-    vertical-align: super;
-    letter-spacing: 0;
-  }
-
-  .hero-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem 3rem;
-    margin-top: clamp(1.8rem, 4vw, 3.2rem);
-  }
-
-  .hero-row p {
-    max-width: 34rem;
-    color: var(--ink-soft);
-  }
-
-  .hero-sub {
-    margin-top: 0.6rem;
-    font-size: 0.92rem;
-    max-width: 38rem;
-  }
-
-  /* Showreel band — the montage shown FULL FRAME (16:9, nothing cropped),
-     matted in generous paper and closed with a caption so it reads composed. */
-  .hero-media {
-    padding-block: 0 calc(var(--space-section) * 0.5);
-  }
-
-  .reel {
-    width: min(100%, 84rem);
-    margin-inline: auto;
-    aspect-ratio: 16 / 9;
-    background: var(--line);
-    border: 1px solid var(--line-strong);
-    overflow: hidden;
-  }
-
-  .reel .hero-video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain; /* full frame — the whole 1920×1080 montage stays visible */
-    display: block;
-  }
-
-  .reel-cap {
-    width: min(100%, 84rem);
-    margin-inline: auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.3rem 1rem;
-    padding-top: 0.8rem;
-  }
-
-  .reel-meta {
-    font-family: var(--font-display);
-    font-variant-numeric: tabular-nums;
-    font-size: 0.82rem;
-    color: var(--ink-soft);
-  }
-
   /* ---------- Curated best-of mix ---------- */
   .showcase-lede {
     max-width: 46ch;
@@ -795,16 +640,3 @@ const homeItems: HomeItem[] = [
     }
   }
 </style>
-
-<script>
-  // Hero loop: autoplay only when the user hasn't asked for reduced motion.
-  // Without JS (or with reduced motion) the poster frame stands in.
-  document.addEventListener('astro:page-load', () => {
-    const video = document.querySelector<HTMLVideoElement>('.hero-video');
-    if (!video) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    video.play().catch(() => {
-      /* Autoplay blocked — poster remains, which is fine. */
-    });
-  });
-</script>

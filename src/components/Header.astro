@@ -6,9 +6,11 @@ import { t } from '../i18n/ui';
 interface Props {
   currentPath: string;
   lang?: Lang;
+  /** The home page leaves the logo out: its hero carries the name. */
+  hideBrand?: boolean;
 }
 
-const { currentPath, lang = defaultLang } = Astro.props;
+const { currentPath, lang = defaultLang, hideBrand = false } = Astro.props;
 const ui = t(lang);
 
 // Active state is judged on the locale-stripped path so /nl/about highlights
@@ -35,8 +37,14 @@ const switcher = alternatesFor(currentPath).map((alt) => ({
 ---
 
 <header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href={localizePath('/', lang)}>SL3D<sup>&#9650;</sup></a>
+  <div class:list={['wrap', 'bar', { 'bar--end': hideBrand }]}>
+    {
+      !hideBrand && (
+        <a class="brand" href={localizePath('/', lang)}>
+          SL3D<sup>&#9650;</sup>
+        </a>
+      )
+    }
     <div class="right">
       <nav aria-label={ui.nav.ariaMain}>
         {
@@ -86,6 +94,11 @@ const switcher = alternatesFor(currentPath).map((alt) => ({
     align-items: center;
     justify-content: space-between;
     height: 4rem;
+  }
+
+  /* Without the logo the menu stays on the right. */
+  .bar--end {
+    justify-content: flex-end;
   }
 
   .brand {

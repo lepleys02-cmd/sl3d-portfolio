@@ -65,14 +65,81 @@ export const ui = {
       description:
         'Sam Lepley: 3D visualisation, photorealistic rendering, CAD floor plans and product animation from the south of the Netherlands. Clarity you can build from.',
       ariaIntro: 'Introduction',
-      kicker: 'Sam Lepley, CAD Specialist',
+      kicker: 'Sam Lepley, 3D visualisation and CAD specialist',
       tagline: 'Clarity you can build from.',
       heroSub:
-        'Photorealistic 3D visualisation and 2D CAD drawings for exterior and interior living, architectural projects and product development, from technical drawing to webshop-ready content.',
+        'Photorealistic 3D visualisation and 2D CAD drawings of buildings, interiors and products. Send a technical drawing and get images for your webshop or your client before anything is built.',
       selectedWorkLink: 'Selected work',
-      ariaShowreel: 'Showreel: garden animations, technical drawings and renders',
-      showreel: 'Showreel',
-      showreelMeta: 'Animations, drawings, renders',
+      heroContactBtn: 'Send me your drawing',
+      ariaCarousel: 'carousel',
+      ariaSlideshow: 'Selected work in pictures',
+      ariaPrev: 'Previous picture',
+      ariaNext: 'Next picture',
+      ariaPause: 'Pause the slideshow',
+      ariaSlide: (n: number, total: number) => `Picture ${n} of ${total}`,
+      // One entry per slide of HeroSlideshow.astro, in the same order.
+      heroSlides: [
+        {
+          cap: 'Winter canal street, night render',
+          alt: 'Snow-covered canal street at night with a bicycle against the railing, a lit street lamp and canal houses',
+        },
+        {
+          cap: '5 Apple Road, drawing and render',
+          alt: 'Drawing sheet A101 with the east and north elevations of 5 Apple Road',
+        },
+        {
+          cap: 'Outdoor Life Group, black garden screen',
+          alt: 'Black timber garden screen behind a gravel border with grasses and a large planter',
+        },
+        {
+          cap: 'Window opener, product render',
+          alt: 'Black spring-loaded window opener shown open on a white background',
+        },
+        {
+          cap: 'BCD Travel, office layout drawing',
+          alt: 'Drawing sheet A101 with the colour-coded office layout of BCD Travel',
+        },
+        {
+          cap: 'Outdoor Life Group, arched garden screen',
+          alt: 'Arched timber garden screen along a lawn border at golden hour',
+        },
+        {
+          cap: 'Park 24, kitchen render',
+          alt: 'Kitchen with dark cabinets, a marble breakfast bar with stools and a lit ceiling bulkhead',
+        },
+        {
+          cap: 'South African Business Coach, training room',
+          alt: 'Training room with red wall graphics, tables, a flip chart and blue chairs',
+        },
+        {
+          cap: 'Nubuiten, garden room',
+          alt: 'Timber garden room with a covered terrace beside the water',
+        },
+        {
+          cap: 'Old Mutual Box, drawing and render',
+          alt: 'Drawing sheet A101 with the floor plan, an elevation and two 3D views of the Old Mutual Box',
+        },
+        {
+          cap: '5 Apple Road, exterior render',
+          alt: 'Glazed building beside a road with a red cycle lane, parked bicycles and a passing car',
+        },
+        {
+          cap: 'Outdoor Life Group, deck tiles',
+          alt: 'Timber deck tiles leading to a pergola with a corner sofa at sunset',
+        },
+        {
+          cap: 'Park 24, bulkhead drawing and render',
+          alt: 'Drawing sheet BH-001 with the ceiling bulkhead plans for Park 24',
+        },
+        {
+          cap: 'Schultz Mmuoe Inc, boardroom',
+          alt: 'Boardroom with a long table, black chairs and a wall of bookshelves',
+        },
+        {
+          cap: 'Outdoor Life Group, bin store',
+          alt: 'Double timber bin store against a brick wall',
+        },
+      ],
 
       showcaseHeading: 'Measured, modelled, marketable',
       showcaseLede:
@@ -377,14 +444,81 @@ export const ui = {
       description:
         'Sam Lepley (SL3D): 3D-visualisatie, fotorealistisch renderen, CAD-plattegronden en productanimatie vanuit Zuid-Nederland. Helderheid waarop je kunt bouwen.',
       ariaIntro: 'Introductie',
-      kicker: 'Sam Lepley, CAD-specialist',
+      kicker: 'Sam Lepley, specialist in 3D-visualisatie en CAD',
       tagline: 'Helderheid waarop je kunt bouwen.',
       heroSub:
-        'Fotorealistische 3D-visualisatie en 2D CAD-tekeningen voor buiten- en binnenleven, architectuurprojecten en productontwikkeling, van technische tekening tot webshopklare content.',
+        'Fotorealistische 3D-visualisatie en 2D-CAD-tekeningen van gebouwen, interieurs en producten. Stuur een technische tekening en ontvang beelden voor je webshop of voor je klant, voordat er iets is gebouwd.',
       selectedWorkLink: 'Geselecteerd werk',
-      ariaShowreel: 'Showreel: tuinanimaties, technische tekeningen en renders',
-      showreel: 'Showreel',
-      showreelMeta: 'Animaties, tekeningen, renders',
+      heroContactBtn: 'Stuur me je tekening',
+      ariaCarousel: 'carrousel',
+      ariaSlideshow: 'Geselecteerd werk in beelden',
+      ariaPrev: 'Vorige afbeelding',
+      ariaNext: 'Volgende afbeelding',
+      ariaPause: 'Diavoorstelling pauzeren',
+      ariaSlide: (n: number, total: number) => `Afbeelding ${n} van ${total}`,
+      // Eén regel per dia van HeroSlideshow.astro, in dezelfde volgorde.
+      heroSlides: [
+        {
+          cap: 'Gracht in de winter, nachtrender',
+          alt: 'Besneeuwde gracht bij nacht met een fiets tegen de reling, een brandende straatlantaarn en grachtenpanden',
+        },
+        {
+          cap: '5 Apple Road, tekening en render',
+          alt: 'Blad A101 met de oost- en noordgevel van 5 Apple Road',
+        },
+        {
+          cap: 'Outdoor Life Group, zwart tuinscherm',
+          alt: 'Zwart houten tuinscherm achter een grindborder met siergrassen en een grote plantenbak',
+        },
+        {
+          cap: 'Raamopener, productrender',
+          alt: 'Zwarte raamopener met veer, geopend, op een witte achtergrond',
+        },
+        {
+          cap: 'BCD Travel, tekening kantoorindeling',
+          alt: 'Blad A101 met de kleurgecodeerde kantoorindeling van BCD Travel',
+        },
+        {
+          cap: 'Outdoor Life Group, tuinscherm met toog',
+          alt: 'Houten tuinscherm met toog langs een gazonborder in het gouden uur',
+        },
+        {
+          cap: 'Park 24, keukenrender',
+          alt: 'Keuken met donkere kasten, een marmeren bar met barkrukken en een verlichte koof in het plafond',
+        },
+        {
+          cap: 'South African Business Coach, trainingsruimte',
+          alt: 'Trainingsruimte met rode wandvlakken, tafels, een flip-over en blauwe stoelen',
+        },
+        {
+          cap: 'Nubuiten, tuinkamer',
+          alt: 'Houten tuinkamer met overkapping aan het water',
+        },
+        {
+          cap: 'Old Mutual Box, tekening en render',
+          alt: 'Blad A101 met de plattegrond, een gevelaanzicht en twee 3D-aanzichten van de Old Mutual Box',
+        },
+        {
+          cap: '5 Apple Road, exterieurrender',
+          alt: 'Glazen gebouw langs een weg met een rood fietspad, geparkeerde fietsen en een passerende auto',
+        },
+        {
+          cap: 'Outdoor Life Group, vlondertegels',
+          alt: 'Houten vlondertegels voor een pergola met een loungebank bij zonsondergang',
+        },
+        {
+          cap: 'Park 24, koofdetailblad en render',
+          alt: 'Koofdetailblad BH-001 met de plafondkoven van Park 24',
+        },
+        {
+          cap: 'Schultz Mmuoe Inc, bestuurskamer',
+          alt: 'Bestuurskamer met een lange tafel, zwarte stoelen en een wand vol boekenkasten',
+        },
+        {
+          cap: 'Outdoor Life Group, containerberging',
+          alt: 'Dubbele houten containerberging tegen een bakstenen muur',
+        },
+      ],
 
       showcaseHeading: 'Ingemeten, gemodelleerd, verkoopbaar',
       showcaseLede:
