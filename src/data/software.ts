@@ -5,7 +5,6 @@ import sketchup from '../assets/logos/sketchup.svg';
 import layout from '../assets/logos/layout.png';
 import threeDsMax from '../assets/logos/3dsmax.png';
 import vray from '../assets/logos/vray.png';
-import lumion from '../assets/logos/lumion.png';
 import photoshop from '../assets/logos/photoshop.svg';
 import lightroom from '../assets/logos/lightroom.svg';
 
@@ -88,15 +87,6 @@ export const software: SoftwareTool[] = [
     // otherwise untouched.
     brandColor: '#2857AF',
     url: 'https://www.chaos.com/vray',
-  },
-  {
-    name: 'Lumion',
-    logo: lumion,
-    // Source: lumion.com's own site favicon
-    // (https://lumion.com/favicon/apple-touch-icon.png) — Lumion's real,
-    // current 180x180 app icon (navy tile, light-blue "L" mark), used as-is.
-    brandColor: '#2B5486',
-    url: 'https://lumion.com/',
   },
   {
     name: 'Adobe Photoshop',

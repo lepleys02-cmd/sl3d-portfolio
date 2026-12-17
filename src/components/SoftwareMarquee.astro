@@ -12,14 +12,20 @@ interface Props {
 const { lang = defaultLang } = Astro.props;
 const ui = t(lang);
 
-// Render the set twice back-to-back so a -50% translate loop is seam-free.
-const track = [...software, ...software];
+// The loop slides one half of the track out and snaps back, so each half must
+// be wider than the widest page (96rem less gutters = 1408px, 116px per logo)
+// or the strip runs out and shows a blank end.
+const LOGOS_TO_FILL_WIDEST_PAGE = 13;
+const SECONDS_PER_LOGO = 4;
+const sets = Math.ceil(LOGOS_TO_FILL_WIDEST_PAGE / software.length);
+const half = Array.from({ length: sets }, () => software).flat();
+const track = [...half, ...half];
 ---
 
 <div class="wrap marquee-wrap reveal">
   <p class="label kicker">{ui.marquee.kicker}</p>
   <div class="marquee" role="group" aria-label={ui.marquee.aria}>
-    <div class="track">
+    <div class="track" style={`--loop: ${half.length * SECONDS_PER_LOGO}s;`}>
       {
         track.map((tool, i) => {
           const isDuplicate = i >= software.length;
@@ -82,8 +88,8 @@ const track = [...software, ...software];
   .track {
     display: flex;
     width: max-content;
-    gap: clamp(1.75rem, 4vw, 3.25rem);
-    animation: scroll-track 32s linear infinite;
+    --gap: clamp(1.75rem, 4vw, 3.25rem);
+    animation: scroll-track var(--loop) linear infinite;
   }
 
   .marquee:hover .track,
@@ -108,6 +114,8 @@ const track = [...software, ...software];
     flex: 0 0 auto;
     width: 64px;
     height: 64px;
+    /* Space after every logo, the last one too, so -50% is exactly one period. */
+    margin-inline-end: var(--gap);
     background: transparent;
     transition: background var(--duration-fast) ease;
   }
@@ -180,9 +188,14 @@ const track = [...software, ...software];
       width: auto;
       flex-wrap: wrap;
       justify-content: center;
+      gap: var(--gap);
     }
 
-    /* The duplicated half exists only to feed the marquee loop; hide it so
+    .logo {
+      margin-inline-end: 0;
+    }
+
+    /* The repeated sets exist only to feed the marquee loop; hide them so
        the static row shows each tool once. */
     .track .logo[aria-hidden='true'] {
       display: none;
