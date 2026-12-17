@@ -20,6 +20,7 @@ import drawnSheetNl from '../assets/archviz/nl/04.jpg'; // same sheet, Dutch tit
 import renderedStreet from '../assets/archviz/01.jpg';
 import lakesideVeranda from '../assets/nubuiten/13.jpg';
 import norwayTerrace from '../assets/nubuiten/norway-terrace.jpg';
+import trainingRoom from '../assets/sa-business-coach/04.jpg';
 import pergolaRegrade from '../assets/ai-revival/garden40-after.jpg';
 import bedroomUpgrade from '../assets/park24-bulkheads/02.jpg';
 
@@ -155,6 +156,23 @@ const homeItems: HomeItem[] = [
             widths={[640, 1000, 1500]}
             sizes="(max-width: 860px) 100vw, 90vw"
             note={ui.home.tiles.norway.note}
+          />
+        </div>
+
+        <p class="pair-caption pair-caption--tight reveal"><strong>{ui.home.capPaint}</strong></p>
+        <div class="bento-row bento-row--b">
+          <ShowcaseTile
+            discipline={ui.home.disciplines.aiUpgrade}
+            kind="render"
+            lang={lang}
+            class="side-lines"
+            title={ui.home.tiles.training.title}
+            ratio="16 / 9"
+            image={trainingRoom}
+            alt={ui.home.tiles.training.alt}
+            widths={[640, 1000, 1500]}
+            sizes="(max-width: 860px) 100vw, 90vw"
+            note={ui.home.tiles.training.note}
           />
         </div>
 
