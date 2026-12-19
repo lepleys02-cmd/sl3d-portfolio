@@ -4,7 +4,7 @@
 // Backdrops and the pictures in assets/hero come from _masters/hero-slides/build_hero_slides.py.
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { defaultLang, localizePath } from '../i18n/config';
+import { defaultLang } from '../i18n/config';
 import type { Lang } from '../i18n/config';
 import { t } from '../i18n/ui';
 
@@ -89,14 +89,14 @@ const shown = await Promise.all(
       format: 'webp',
       quality: BACKDROP_QUALITY,
     });
-    // The picture is contained in a box 54% x 82% of the 16:9 hero, and on narrow screens
+    // The picture is contained in a box up to 70% x 86% of the 16:9 hero, and on narrow screens
     // 88% x 86% of a 4:3 box (see the CSS), so a square or tall picture is shown narrower.
     const shape = pic.width / pic.height;
     return {
       ...texts[i],
       src: sharp.src,
       srcset: sharp.srcSet.attribute,
-      sizes: `(max-width: 68.75rem) ${Math.round(Math.min(88, 64.5 * shape))}vw, ${Math.round(Math.min(54, 46.1 * shape))}vw`,
+      sizes: `(max-width: 59.99rem) ${Math.round(Math.min(88, 64.5 * shape))}vw, ${Math.round(Math.min(70, 48.4 * shape))}vw`,
       width: pic.width,
       height: pic.height,
       backdrop: backdrop.src,
@@ -150,20 +150,12 @@ const shown = await Promise.all(
         )
       }
     </ul>
-    <div class="hero-dock wrap">
+    <div class="hero-dock">
       <div class="hero-copy">
         <h1>SL3D<sup class="brand-mark">&#9650;</sup></h1>
         <div class="hero-row">
           <p>{ui.home.tagline}</p>
           <p class="hero-by">{ui.home.kicker}</p>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn--primary" href={localizePath('/#work', lang)}>
-            {ui.home.selectedWorkLink}
-          </a>
-          <a class="btn btn--secondary" href={localizePath('/contact', lang)}>
-            {ui.home.heroContactBtn}
-          </a>
         </div>
         <!-- Shown by the script: without it the first picture simply stays. -->
         <div class="hero-nav" hidden>
@@ -212,7 +204,7 @@ const shown = await Promise.all(
 
 <style>
   /* Hallmark · waive 38iii · the triangle is the SL3D logo's own mark and appears once, in the hero · the triangle is part of the name on every drawing and render, not a highlighted word in the hero heading */
-  /* Hallmark · waive 26b · no form control and no aria-disabled anywhere · the slideshow buttons and the two hero links are always live, so no disabled state exists to style */
+  /* Hallmark · waive 26b · no form control and no aria-disabled anywhere · the slideshow buttons are always live, so no disabled state exists to style */
   /* Hallmark · answered F3 · the only display head is the one-word wordmark; the tagline is balanced */
   /* The class names .hero, .hero-media, .reel and .hero-row are hooks of public/motion.js. */
   .hero {
@@ -228,6 +220,9 @@ const shown = await Promise.all(
     --h-fg: var(--on-image);
     --h-soft: var(--on-image-soft);
     --h-line: var(--on-image-line);
+    /* The type keeps to the left edge; the picture gets all the width that is left over. */
+    --copy-left: clamp(1.5rem, 3vw, 3.5rem);
+    --copy-w: clamp(21rem, 29vw, 26rem);
     position: relative;
     width: 100%;
     max-width: 1920px;
@@ -280,10 +275,10 @@ const shown = await Promise.all(
 
   .hero-pic {
     position: absolute;
-    top: 9%;
-    right: 4.5%;
-    width: 54%;
-    height: 82%;
+    top: 7%;
+    right: 3%;
+    width: calc(97% - var(--copy-left) * 2 - var(--copy-w));
+    height: 86%;
     object-fit: contain;
     object-position: right center;
     transform-origin: right center;
@@ -308,13 +303,13 @@ const shown = await Promise.all(
     inset: 0;
     display: flex;
     align-items: flex-end;
-    padding-bottom: clamp(1.5rem, 6vh, 3.5rem);
+    padding: 0 var(--copy-left) clamp(1.5rem, 6vh, 3.5rem);
     pointer-events: none;
   }
 
   .hero-copy {
     pointer-events: auto;
-    width: min(30rem, 38vw);
+    width: var(--copy-w);
   }
 
   .hero-copy h1 {
@@ -348,26 +343,6 @@ const shown = await Promise.all(
     font-size: 0.9rem;
     font-weight: 500;
     color: var(--h-soft);
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.6rem;
-  }
-
-  .hero-actions .btn {
-    white-space: nowrap;
-  }
-
-  .hero-actions .btn--secondary {
-    color: var(--h-fg);
-    border-color: var(--h-line);
-  }
-
-  .hero-actions .btn--secondary:hover {
-    border-color: var(--h-fg);
   }
 
   /* Slideshow controls: one tick per picture, the caption, back, next, pause. The ticks are
@@ -474,8 +449,7 @@ const shown = await Promise.all(
   }
 
   .hero-tick:focus-visible,
-  .hero-step:focus-visible,
-  .hero-actions .btn:focus-visible {
+  .hero-step:focus-visible {
     outline: 2px solid var(--h-fg);
     outline-offset: 2px;
   }
@@ -492,8 +466,9 @@ const shown = await Promise.all(
     }
   }
 
-  /* Narrow screens: the slideshow on top, the type under it on paper. */
-  @media (max-width: 68.75rem) {
+  /* Phones and upright tablets: the slideshow on top, the type under it on paper. A tablet
+     held sideways (960px and up) keeps the side-by-side layout. */
+  @media (max-width: 59.99rem) {
     .reel {
       --h-fg: var(--ink);
       --h-soft: var(--ink-soft);
@@ -508,6 +483,7 @@ const shown = await Promise.all(
       position: relative;
       inset: auto;
       aspect-ratio: 4 / 3;
+      max-height: calc(100svh - var(--hero-top, 4.5rem)); /* never taller than the screen */
       overflow: hidden;
       background: var(--ink);
     }
@@ -524,7 +500,7 @@ const shown = await Promise.all(
     .hero-dock {
       position: static;
       display: block;
-      padding-block: 1.5rem 0;
+      padding: 1.5rem var(--gutter) 0;
     }
 
     .hero-copy {
@@ -533,17 +509,6 @@ const shown = await Promise.all(
 
     .hero-pause[aria-pressed='true'] {
       color: var(--paper);
-    }
-  }
-
-  /* Phone: the two buttons stack, so they share one width. */
-  @media (max-width: 32.5rem) {
-    .hero-actions {
-      flex-direction: column;
-    }
-
-    .hero-actions .btn {
-      justify-content: center;
     }
   }
 </style>
