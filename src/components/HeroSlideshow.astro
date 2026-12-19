@@ -130,6 +130,59 @@ const shown = await Promise.all(
     aria-roledescription={ui.home.ariaCarousel}
     aria-label={ui.home.ariaSlideshow}
   >
+    <!-- Pixel-true pictures. A browser that rescales a picture softens it, so each one is
+         shown at the exact pixel size of the largest of its files that fits its box. Inline
+         and ahead of the pictures: a page that arrives in parts is painted in parts, so the
+         first picture is fitted by the one-line script right after its tag, and a picture
+         stays hidden until it is fitted (.has-fit). The slideshow script below calls the
+         same function for the other slides and after a resize. Inline scripts are not
+         transpiled: no ?., ?? or .at() here, an older Safari would stop at them. -->
+    <script is:inline>
+      window.heroFit = (img) => {
+        img.dataset.srcset = img.dataset.srcset || img.srcset;
+        const files = img.dataset.srcset.split(', ').map((f) => f.split(' '));
+        if (!img.offsetWidth) return; // not laid out: nothing to measure
+        // Chrome names the file it chose only once that file starts to arrive. Ask again on
+        // the next frame, or this would fetch a second file next to the browser's own. After
+        // 3 s (a file that never starts: pictures switched off) go on and choose here.
+        img.fitBy = img.fitBy || performance.now() + 3000;
+        if (img.srcset && !img.currentSrc && performance.now() < img.fitBy) {
+          requestAnimationFrame(() => window.heroFit(img));
+          return;
+        }
+        img.classList.remove('is-fit'); // measure the box the CSS gives
+        const dpr = window.devicePixelRatio;
+        const shape = img.getAttribute('width') / img.getAttribute('height');
+        const room = Math.min(img.offsetWidth, img.offsetHeight * shape) * dpr;
+        const fits = files.filter(([, w]) => parseInt(w) <= room);
+        const best = fits[fits.length - 1] || files[0];
+        // The browser chose the first picture's file before this ran. Keep the file that is
+        // there if it fits and is at most one step under the best: no second download.
+        const now = fits.find(([url]) => img.currentSrc.endsWith(url));
+        const [url, w] = now && parseInt(now[1]) * 1.22 > parseInt(best[1]) ? now : best;
+        if (!img.currentSrc.endsWith(url)) {
+          img.removeAttribute('srcset'); // or the browser keeps its own choice
+          img.src = url;
+        }
+        // A box under the smallest file: that file, scaled down to the box.
+        const width = (fits.length ? parseInt(w) : room) / dpr;
+        const frame = img.offsetParent.getBoundingClientRect();
+        const snap = (v) => Math.round(v * dpr) / dpr; // to a whole screen pixel
+        const alignX = parseFloat(getComputedStyle(img).objectPosition) / 100;
+        const x = frame.left + img.offsetLeft + (img.offsetWidth - width) * alignX;
+        const y = frame.top + img.offsetTop + (img.offsetHeight - width / shape) / 2;
+        img.style.setProperty('--fit-w', `${width}px`);
+        img.style.setProperty('--fit-x', `${snap(x) - frame.left}px`);
+        img.style.setProperty('--fit-y', `${snap(y) - frame.top}px`);
+        img.classList.add('is-fit');
+      };
+      // The hero's height hangs on --hero-top (see setTop below): set it before measuring.
+      document.documentElement.style.setProperty(
+        '--hero-top',
+        `${document.querySelector('main').offsetTop}px`
+      );
+      document.currentScript.parentElement.classList.add('has-fit');
+    </script>
     <!-- Only the first slide comes with the page. The others carry data-src (backdrop) and
          data-srcset (picture) and the script fetches each one when its turn is next. They ship
          with the hidden attribute, so without the script the first picture simply stays. A
@@ -150,6 +203,9 @@ const shown = await Promise.all(
                 alt={s.alt}
                 fetchpriority="high"
               />
+              <script is:inline>
+                window.heroFit(document.currentScript.previousElementSibling);
+              </script>
             </li>
           ) : (
             <li class="hero-slide" data-cap={s.cap} aria-hidden="true" hidden>
@@ -166,49 +222,6 @@ const shown = await Promise.all(
         )
       }
     </ul>
-    <!-- Pixel-true pictures. A browser that rescales a picture softens it, so each one is
-         shown at the exact pixel size of the largest of its files that fits its box. Inline,
-         so the first picture is fitted before it is painted; the slideshow script below
-         calls the same function for the others and after a resize. Inline scripts are not
-         transpiled: no ?., ?? or .at() here, an older Safari would stop at them. -->
-    <script is:inline>
-      window.heroFit = (img) => {
-        img.dataset.srcset = img.dataset.srcset || img.srcset;
-        const files = img.dataset.srcset.split(', ').map((f) => f.split(' '));
-        img.classList.remove('is-fit'); // measure the box the CSS gives
-        if (!img.offsetWidth) return; // not laid out: nothing to measure
-        const dpr = window.devicePixelRatio;
-        const shape = img.getAttribute('width') / img.getAttribute('height');
-        const room = Math.min(img.offsetWidth, img.offsetHeight * shape) * dpr;
-        const fits = files.filter(([, w]) => parseInt(w) <= room);
-        const best = fits[fits.length - 1] || files[0];
-        // The browser chose the first picture's file before this ran. Keep the file that is
-        // there if it fits and is at most one step under the best: no second download.
-        const now = fits.find(([url]) => img.currentSrc.endsWith(url));
-        const [url, w] = now && parseInt(now[1]) * 1.22 > parseInt(best[1]) ? now : best;
-        if (!img.currentSrc.endsWith(url)) {
-          img.removeAttribute('srcset'); // or the browser keeps its own choice
-          img.src = url;
-        }
-        if (!fits.length) return; // a box under the smallest file: the CSS scales it down into the box
-        const width = parseInt(w) / dpr;
-        const frame = img.offsetParent.getBoundingClientRect();
-        const snap = (v) => Math.round(v * dpr) / dpr; // to a whole screen pixel
-        const alignX = parseFloat(getComputedStyle(img).objectPosition) / 100;
-        const x = frame.left + img.offsetLeft + (img.offsetWidth - width) * alignX;
-        const y = frame.top + img.offsetTop + (img.offsetHeight - width / shape) / 2;
-        img.style.setProperty('--fit-w', `${width}px`);
-        img.style.setProperty('--fit-x', `${snap(x) - frame.left}px`);
-        img.style.setProperty('--fit-y', `${snap(y) - frame.top}px`);
-        img.classList.add('is-fit');
-      };
-      // The hero's height hangs on --hero-top (see setTop below): set it before measuring.
-      document.documentElement.style.setProperty(
-        '--hero-top',
-        `${document.querySelector('main').offsetTop}px`
-      );
-      window.heroFit(document.querySelector('.hero-slide.is-on .hero-pic'));
-    </script>
     <div class="hero-dock">
       <div class="hero-copy">
         <h1>SL3D<sup class="brand-mark">&#9650;</sup></h1>
@@ -354,6 +367,12 @@ const shown = await Promise.all(
 
   /* Set by heroFit: the exact pixel size of the file it shows, on whole screen pixels,
      inside that box. */
+  /* With the script running, a picture is not shown before it is fitted: it never jumps from
+     its box to its file size. Without the script it shows in its box. */
+  .reel.has-fit .hero-pic:not(.is-fit) {
+    visibility: hidden;
+  }
+
   .hero-pic.is-fit {
     inset: var(--fit-y) auto auto var(--fit-x);
     width: var(--fit-w);
