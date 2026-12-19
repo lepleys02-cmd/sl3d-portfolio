@@ -291,11 +291,33 @@ const shown = await Promise.all(
 
   @keyframes hero-push {
     from {
-      transform: scale(0.97);
+      scale: 0.97;
     }
     to {
-      transform: scale(1);
+      scale: 1;
     }
+  }
+
+  /* 2.5D: the backdrop, the picture and the type sit at three depths. The script sets --px
+     and --py (the pointer, -1 to 1) and --sy (how far the hero is scrolled away, 0 to 1); at
+     rest all three are 0. The picture turns a little to face the pointer. The backdrop is
+     drawn 8% oversize, so its edge never shows while it drifts. */
+  .hero-slide {
+    perspective: 75rem;
+  }
+
+  .hero-bg {
+    scale: 1.08;
+    translate: calc(var(--px, 0) * -1%) calc(var(--py, 0) * -1% + var(--sy, 0) * 3%);
+    transition: translate 0.3s ease-out;
+  }
+
+  .hero-pic {
+    translate: calc(var(--px, 0) * 0.9rem) calc(var(--py, 0) * 0.6rem - var(--sy, 0) * 2rem);
+    transform: rotateY(calc(var(--px, 0) * 2.5deg)) rotateX(calc(var(--py, 0) * -1.5deg));
+    transition:
+      translate 0.3s ease-out,
+      transform 0.3s ease-out;
   }
 
   .hero-dock {
@@ -634,6 +656,38 @@ const shown = await Promise.all(
       window.clearTimeout(timer);
       watcher.disconnect();
     });
+
+    // 2.5D: the pointer and the scroll shift the backdrop and the picture against each other
+    // through --px, --py and --sy (see the CSS). Mouse only, like the drift in motion.js.
+    if (!still && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let px = 0;
+      let py = 0;
+      let frame = 0;
+      const paint = () => {
+        frame = 0;
+        const away = Math.min(1, Math.max(0, window.scrollY / show.offsetHeight));
+        show.style.setProperty('--px', px.toFixed(3));
+        show.style.setProperty('--py', py.toFixed(3));
+        show.style.setProperty('--sy', away.toFixed(3));
+      };
+      const queue = () => {
+        frame ||= requestAnimationFrame(paint);
+      };
+      show.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return; // a finger or pen on a touchscreen laptop
+        const box = show.getBoundingClientRect();
+        px = ((e.clientX - box.left) / box.width) * 2 - 1;
+        py = ((e.clientY - box.top) / box.height) * 2 - 1;
+        queue();
+      });
+      show.addEventListener('pointerleave', () => {
+        px = py = 0;
+        queue();
+      });
+      window.addEventListener('scroll', queue, { passive: true, signal });
+      signal.addEventListener('abort', () => cancelAnimationFrame(frame));
+      queue(); // a reload can open the page already scrolled
+    }
 
     ticks.forEach((tick, i) => tick.addEventListener('click', () => go(i)));
     nav.querySelectorAll<HTMLElement>('[data-step]').forEach((step) => {
