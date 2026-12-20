@@ -216,7 +216,6 @@ const fitRatio = (img: ImageMetadata) => `--fit-ratio: ${img.width} / ${img.heig
                     }
                     loading={pi === 0 ? 'eager' : 'lazy'}
                   />
-                  <figcaption class="label">{pair.def.beforeLabel ?? ui.project.drawn}</figcaption>
                 </figure>
                 {pair.after && (
                   <figure class="reveal">
@@ -227,7 +226,6 @@ const fitRatio = (img: ImageMetadata) => `--fit-ratio: ${img.width} / ${img.heig
                       sizes="(max-width: 900px) 100vw, 46vw"
                       loading={pi === 0 ? 'eager' : 'lazy'}
                     />
-                    <figcaption class="label">{pair.def.afterLabel ?? ui.project.rendered}</figcaption>
                   </figure>
                 )}
               </div>
@@ -249,7 +247,6 @@ const fitRatio = (img: ImageMetadata) => `--fit-ratio: ${img.width} / ${img.heig
                 sizes="(max-width: 900px) 100vw, 46vw"
                 loading="eager"
               />
-              <figcaption class="label">{stillToMotion.stillLabel ?? ui.project.still}</figcaption>
             </figure>
             <figure class="reveal">
               <video
@@ -263,10 +260,6 @@ const fitRatio = (img: ImageMetadata) => `--fit-ratio: ${img.width} / ${img.heig
               >
                 <source src={stillToMotion.video} type="video/mp4" />
               </video>
-              <figcaption class="label">
-                <span class="live" aria-hidden="true" />
-                {stillToMotion.motionLabel ?? ui.project.motion}
-              </figcaption>
             </figure>
           </div>
           <p class="process-caption reveal">{stillToMotion.caption}</p>
@@ -519,10 +512,6 @@ const fitRatio = (img: ImageMetadata) => `--fit-ratio: ${img.width} / ${img.heig
     border: 1px solid var(--line);
   }
 
-  .process-pair figcaption {
-    margin-top: 0.7rem;
-  }
-
   /* Still ↔ motion: the two halves have to sit in identical frames, or the
      eye reads "two shots" instead of "one shot, frozen and running". Both
      sources are square, so the slot is square and both are cropped the same
@@ -545,21 +534,6 @@ const fitRatio = (img: ImageMetadata) => `--fit-ratio: ${img.width} / ${img.heig
     display: block;
     border: 1px solid var(--line);
     background: var(--surface);
-  }
-
-  .still-motion figcaption {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    margin-top: 0.7rem;
-  }
-
-  /* One accent tick so the moving half is identifiable even in a screenshot. */
-  .still-motion .live {
-    width: 0.5em;
-    height: 0.5em;
-    border-radius: 50%;
-    background: var(--accent);
   }
 
   .process-caption {
