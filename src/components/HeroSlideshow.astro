@@ -2,21 +2,24 @@
 // Home hero: a slideshow that fills the first screen. Each slide is a sharp picture on the
 // right over a blurred, darkened backdrop; the type sits loose on the left, in white.
 // Backdrops and the pictures in assets/hero come from _masters/hero-slides/build_hero_slides.py.
+// A square or upright picture would leave the wide picture area half empty, so that script puts
+// related pictures of the same job beside it: one file with see-through gaps, one <img> here.
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { defaultLang } from '../i18n/config';
 import type { Lang } from '../i18n/config';
 import { t } from '../i18n/ui';
 
-import canal from '../assets/hero/canal.jpg';
-import olgScreenBlack from '../assets/hero/olg-screen-black.jpg';
-import olgScreenArched from '../assets/hero/olg-screen-arched.jpg';
-import olgDeckTiles from '../assets/hero/olg-deck-tiles.jpg';
-import olgBinStore from '../assets/hero/olg-bin-store.jpg';
-import windowOpener from '../assets/hero/window-opener.jpg';
+import canal from '../assets/hero/canal.webp';
+import olgScreenBlack from '../assets/hero/olg-screen-black.webp';
+import olgScreenArched from '../assets/hero/olg-screen-arched.webp';
+import olgDeckTiles from '../assets/hero/olg-deck-tiles.webp';
+import olgBinStore from '../assets/hero/olg-bin-store.webp';
+import windowOpener from '../assets/hero/window-opener.webp';
 import appleSheet from '../assets/archviz/02.jpg';
 import appleSheetNl from '../assets/archviz/nl/02.jpg';
-import appleExterior from '../assets/archviz/01.jpg';
+import appleExterior from '../assets/hero/apple-exterior.webp';
+import appleExteriorNl from '../assets/hero/apple-exterior-nl.webp';
 import bcdSheet from '../assets/bcd-travel/01.jpg';
 import bcdSheetNl from '../assets/bcd-travel/nl/01.jpg';
 import oldMutualSheet from '../assets/loftus-box/drawing.jpg';
@@ -25,7 +28,7 @@ import park24Sheet from '../assets/park24-bulkheads/drawing.jpg';
 import park24SheetNl from '../assets/park24-bulkheads/nl/drawing.jpg';
 import park24Kitchen from '../assets/park24-bulkheads/01.jpg';
 import sabcTraining from '../assets/sa-business-coach/01.jpg';
-import nubuitenGardenRoom from '../assets/nubuiten/01.jpg';
+import nubuitenGardenRoom from '../assets/hero/nubuiten-garden-room.webp';
 import schultzBoardroom from '../assets/schultz-mmuoe/01.jpg';
 
 interface Props {
@@ -48,7 +51,7 @@ const slides: { key: string; pic: ImageMetadata; picNl?: ImageMetadata }[] = [
   { key: 'sabc-training', pic: sabcTraining },
   { key: 'nubuiten-garden-room', pic: nubuitenGardenRoom },
   { key: 'oldmutual-sheet', pic: oldMutualSheet, picNl: oldMutualSheetNl },
-  { key: 'apple-exterior', pic: appleExterior },
+  { key: 'apple-exterior', pic: appleExterior, picNl: appleExteriorNl },
   { key: 'olg-deck-tiles', pic: olgDeckTiles },
   { key: 'park24-sheet', pic: park24Sheet, picNl: park24SheetNl },
   { key: 'schultz-boardroom', pic: schultzBoardroom },
@@ -73,7 +76,7 @@ function backdropFor(key: string): ImageMetadata {
 // higher quality setting wins none of it back. So heroFit draws each picture at the exact
 // pixel size of one of its files, and the files come in 12% steps up to the full source: the
 // largest file that fits is at most 12% under the box. The smallest has a long side of
-// 240px: the narrow upright picture is about 150px wide on a short screen.
+// 240px, for the small picture area of a phone held sideways.
 const SMALLEST = 240;
 const STEP = 1.12;
 const FALLBACK_LONG = 1100; // long side of the plain `src`, for anything that ignores srcset
@@ -469,6 +472,13 @@ const shown = await Promise.all(
      out of the Tab order (15 stops before the pause button): the keyboard has back and next. */
   .hero-nav {
     margin-top: 2rem;
+  }
+
+  /* Until the script starts the controls are hidden, but with the script on its way (.js)
+     they keep their room: the type and the page below do not move when they appear. */
+  :global(.js) .hero-nav[hidden] {
+    display: block;
+    visibility: hidden;
   }
 
   .hero-ticks {

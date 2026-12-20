@@ -76,8 +76,8 @@ export const ui = {
       // One entry per slide of HeroSlideshow.astro, in the same order.
       heroSlides: [
         {
-          cap: 'Winter canal street, night render',
-          alt: 'Snow-covered canal street at night with a bicycle against the railing, a lit street lamp and canal houses',
+          cap: 'Winter canal street, night renders',
+          alt: 'Two night renders of a snow-covered canal street: a tree wrapped in lights beside a lit street lamp and a bench, and a bicycle against the railing with canal houses behind',
         },
         {
           cap: '5 Apple Road, drawing and render',
@@ -85,11 +85,11 @@ export const ui = {
         },
         {
           cap: 'Outdoor Life Group, black garden screen',
-          alt: 'Black timber garden screen behind a gravel border with grasses and a large planter',
+          alt: 'Black timber garden screen behind a border with grasses and a large planter, shown in summer, autumn and winter',
         },
         {
-          cap: 'Window opener, product render',
-          alt: 'Black spring-loaded window opener shown open on a white background',
+          cap: 'Window opener, product renders',
+          alt: 'Black spring-loaded window opener on a white background, shown open from both sides and closed from the front',
         },
         {
           cap: 'BCD Travel, office layout drawing',
@@ -97,7 +97,7 @@ export const ui = {
         },
         {
           cap: 'Outdoor Life Group, arched garden screen',
-          alt: 'Arched timber garden screen along a lawn border at golden hour',
+          alt: 'Arched timber garden screen along a lawn border at golden hour, with two close-ups of its boards',
         },
         {
           cap: 'Park 24, kitchen render',
@@ -108,20 +108,20 @@ export const ui = {
           alt: 'Training room with red wall graphics, tables, a flip chart and blue chairs',
         },
         {
-          cap: 'Nubuiten, garden room',
-          alt: 'Timber garden room with a covered terrace beside the water',
+          cap: 'Nubuiten, garden room and verandas',
+          alt: 'Timber garden room with a covered terrace beside the water, a veranda on a white house at sunset and a timber lean-to canopy with a sofa',
         },
         {
           cap: 'Old Mutual Box, drawing and render',
           alt: 'Drawing sheet A101 with the floor plan, an elevation and two 3D views of the Old Mutual Box',
         },
         {
-          cap: '5 Apple Road, exterior render',
-          alt: 'Glazed building beside a road with a red cycle lane, parked bicycles and a passing car',
+          cap: '5 Apple Road, render and drawings',
+          alt: 'Glazed building beside a road with a red cycle lane, parked bicycles and a passing car, next to drawing sheets with its factory floor layout and its west and south elevations',
         },
         {
           cap: 'Outdoor Life Group, deck tiles',
-          alt: 'Timber deck tiles leading to a pergola with a corner sofa at sunset',
+          alt: 'Timber deck tiles leading to a pergola with a corner sofa at sunset, with a closer view of the tiles by the sofa and a close-up of a tile edge',
         },
         {
           cap: 'Park 24, bulkhead drawing and render',
@@ -133,7 +133,7 @@ export const ui = {
         },
         {
           cap: 'Outdoor Life Group, bin store',
-          alt: 'Double timber bin store against a brick wall',
+          alt: 'Double timber bin store against a brick wall, shown closed, with a door and a lid open, and with both lids up',
         },
       ],
 
@@ -455,8 +455,8 @@ export const ui = {
       // Eén regel per dia van HeroSlideshow.astro, in dezelfde volgorde.
       heroSlides: [
         {
-          cap: 'Gracht in de winter, nachtrender',
-          alt: 'Besneeuwde gracht bij nacht met een fiets tegen de reling, een brandende straatlantaarn en grachtenpanden',
+          cap: 'Gracht in de winter, nachtrenders',
+          alt: 'Twee nachtrenders van een besneeuwde gracht: een boom vol lichtjes naast een brandende straatlantaarn en een bank, en een fiets tegen de reling met grachtenpanden erachter',
         },
         {
           cap: '5 Apple Road, tekening en render',
@@ -464,11 +464,11 @@ export const ui = {
         },
         {
           cap: 'Outdoor Life Group, zwart tuinscherm',
-          alt: 'Zwart houten tuinscherm achter een grindborder met siergrassen en een grote plantenbak',
+          alt: 'Zwart houten tuinscherm achter een border met siergrassen en een grote plantenbak, in de zomer, de herfst en de winter',
         },
         {
-          cap: 'Raamopener, productrender',
-          alt: 'Zwarte raamopener met veer, geopend, op een witte achtergrond',
+          cap: 'Raamopener, productrenders',
+          alt: 'Zwarte raamopener met veer op een witte achtergrond, geopend van beide kanten en gesloten van voren',
         },
         {
           cap: 'BCD Travel, tekening kantoorindeling',
@@ -476,7 +476,7 @@ export const ui = {
         },
         {
           cap: 'Outdoor Life Group, tuinscherm met toog',
-          alt: 'Houten tuinscherm met toog langs een gazonborder in het gouden uur',
+          alt: 'Houten tuinscherm met toog langs een gazonborder in het gouden uur, met twee close-ups van de planken',
         },
         {
           cap: 'Park 24, keukenrender',
@@ -487,20 +487,20 @@ export const ui = {
           alt: 'Trainingsruimte met rode wandvlakken, tafels, een flip-over en blauwe stoelen',
         },
         {
-          cap: 'Nubuiten, tuinkamer',
-          alt: 'Houten tuinkamer met overkapping aan het water',
+          cap: 'Nubuiten, tuinkamer en veranda’s',
+          alt: 'Houten tuinkamer met overkapping aan het water, een veranda aan een wit huis bij zonsondergang en een houten aanbouwoverkapping met een loungebank',
         },
         {
           cap: 'Old Mutual Box, tekening en render',
           alt: 'Blad A101 met de plattegrond, een gevelaanzicht en twee 3D-aanzichten van de Old Mutual Box',
         },
         {
-          cap: '5 Apple Road, exterieurrender',
-          alt: 'Glazen gebouw langs een weg met een rood fietspad, geparkeerde fietsen en een passerende auto',
+          cap: '5 Apple Road, render en tekeningen',
+          alt: 'Glazen gebouw langs een weg met een rood fietspad, geparkeerde fietsen en een passerende auto, naast tekenbladen met de plattegrond van de fabrieksvloer en de west- en zuidgevel',
         },
         {
           cap: 'Outdoor Life Group, vlondertegels',
-          alt: 'Houten vlondertegels voor een pergola met een loungebank bij zonsondergang',
+          alt: 'Houten vlondertegels voor een pergola met een loungebank bij zonsondergang, met de tegels bij de bank van dichterbij en een close-up van een tegelrand',
         },
         {
           cap: 'Park 24, koofdetailblad en render',
@@ -512,7 +512,7 @@ export const ui = {
         },
         {
           cap: 'Outdoor Life Group, containerberging',
-          alt: 'Dubbele houten containerberging tegen een bakstenen muur',
+          alt: 'Dubbele houten containerberging tegen een bakstenen muur: gesloten, met een deur en een klep open, en met beide kleppen omhoog',
         },
       ],
 
