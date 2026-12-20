@@ -1,6 +1,6 @@
 # SL3D Portfolio (Astro) — project context
 
-Sam Lepley's portfolio — 3D visualisation & CAD, south of the Netherlands.
+Sam Lepley's portfolio — 3D visualisation & CAD, Delft, the Netherlands.
 This is the **light "Dutch bureau" redesign** (2026-07-13), deployed at
 https://sl3d.net from `lepleys02-cmd/sl3d-portfolio` `main` via GitHub Actions
 (`.github/workflows/deploy.yml`, Pages build_type=workflow, CNAME in `public/`).

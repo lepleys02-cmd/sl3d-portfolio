@@ -1,6 +1,6 @@
 # SL3D Portfolio — sl3d (Astro)
 
-Sam Lepley's portfolio site — 3D visualisation & CAD, south of the Netherlands.
+Sam Lepley's portfolio site — 3D visualisation & CAD, Delft, the Netherlands.
 Light "Dutch bureau" redesign (KAAN / cepezed-style minimal chrome, Swiss grid,
 signal-orange accent) built with [Astro](https://astro.build) as a fully static site.
 

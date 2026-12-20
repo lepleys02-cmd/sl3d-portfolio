@@ -63,7 +63,7 @@ export const ui = {
     home: {
       title: 'Sam Lepley, SL3D | 3D Visualisation & CAD',
       description:
-        'Sam Lepley: 3D visualisation, photorealistic rendering, CAD floor plans and product animation from the south of the Netherlands. Clarity you can build from.',
+        'Sam Lepley: 3D visualisation, photorealistic rendering, CAD floor plans and product animation from Delft, the Netherlands. Clarity you can build from.',
       ariaIntro: 'Introduction',
       kicker: 'Sam Lepley, 3D visualisation and CAD specialist',
       tagline: 'Clarity you can build from.',
@@ -243,13 +243,13 @@ export const ui = {
         'About Sam Lepley: from construction management and design in South Africa to CAD mastery in the Netherlands.',
       kicker: 'About',
       heading: 'He who dares, wins.',
-      portraitCaption: 'Sam Lepley, south of the Netherlands',
+      portraitCaption: 'Sam Lepley, Delft',
       prose: [
         'I’ve been drawn to design for as long as I can remember, first with LEGO and later through building real projects as a <strong>construction company manager</strong>.',
         'In South Africa, I realised we were spending unnecessary time and money outsourcing floor plans. I was the middleman, coordinating architects for drawings I knew I could learn to produce myself. So I did. I brought CAD drawings in-house, reduced costs for clients, and improved our tender success rate.',
         'That’s when I caught the <strong>“CAD bug”</strong>. What started as a practical solution became a passion, because CAD sits at the crossroads of two things I love: technology and understanding how things are built.',
         'So I bet on it. I sold everything I had, moved to Europe and enrolled in a hospitality design school in Switzerland, committing fully to the work I wanted to master.',
-        'It paid off. Today I live in the south of the Netherlands with more than ten years of experience behind me: from construction and property projects in Johannesburg to product design and 3D visualisation in the Netherlands. A career, and a life, that feels genuinely mine.',
+        'It paid off. Today I live in Delft with more than ten years of experience behind me: from construction and property projects in Johannesburg to product design and 3D visualisation in the Netherlands. A career, and a life, that feels genuinely mine.',
       ],
       skillsKicker: 'My skills',
       skills: [
@@ -293,7 +293,7 @@ export const ui = {
       whatsappAria: 'Sam Lepley on WhatsApp',
       phoneLabel: 'Phone:',
       linkedinAria: 'Sam Lepley on LinkedIn',
-      based: 'Based in the south of the Netherlands, working remotely across Europe.',
+      based: 'Based in Delft, the Netherlands, and working remotely across Europe.',
       formSubject: 'New enquiry via sl3d portfolio (EN)',
       labelName: 'Name',
       labelEmail: 'Email',
@@ -444,7 +444,7 @@ export const ui = {
     home: {
       title: 'Sam Lepley, SL3D | 3D-visualisatie & CAD',
       description:
-        'Sam Lepley (SL3D): 3D-visualisatie, fotorealistisch renderen, CAD-plattegronden en productanimatie vanuit Zuid-Nederland. Helderheid waarop je kunt bouwen.',
+        'Sam Lepley (SL3D): 3D-visualisatie, fotorealistisch renderen, CAD-plattegronden en productanimatie vanuit Delft. Helderheid waarop je kunt bouwen.',
       ariaIntro: 'Introductie',
       kicker: 'Sam Lepley, specialist in 3D-visualisatie en CAD',
       tagline: 'Helderheid waarop je kunt bouwen.',
@@ -625,13 +625,13 @@ export const ui = {
         'Over Sam Lepley: van bouwmanagement en ontwerp in Zuid-Afrika tot CAD-vakmanschap in Nederland.',
       kicker: 'Over',
       heading: 'Wie durft, wint.',
-      portraitCaption: 'Sam Lepley, Zuid-Nederland',
+      portraitCaption: 'Sam Lepley, Delft',
       prose: [
         'Ontwerpen trekt me al zolang ik me kan herinneren, eerst met LEGO en later door het bouwen van echte projecten als <strong>manager van een bouwbedrijf</strong>.',
         'In Zuid-Afrika merkte ik dat we onnodig veel tijd en geld kwijt waren aan het uitbesteden van plattegronden. Ik was de tussenpersoon die architecten aanstuurde voor tekeningen waarvan ik wist dat ik ze zelf kon leren maken. Dus deed ik dat. Ik haalde het CAD-tekenwerk in huis, verlaagde de kosten voor klanten en verhoogde onze slagingskans bij aanbestedingen.',
         'Toen kreeg ik de <strong>“CAD-bug”</strong> te pakken. Wat begon als een praktische oplossing werd een passie, want CAD ligt precies op het snijvlak van twee dingen waar ik van hou: technologie en begrijpen hoe dingen gebouwd worden.',
         'Dus zette ik erop in. Ik verkocht alles wat ik had, verhuisde naar Europa en schreef me in bij een hospitality-designopleiding in Zwitserland, volledig toegewijd aan het vak dat ik wilde beheersen.',
-        'Het heeft zich uitbetaald. Vandaag woon ik in het zuiden van Nederland met ruim tien jaar ervaring achter me: van bouw- en vastgoedprojecten in Johannesburg tot productontwerp en 3D-visualisatie in Nederland. Een carrière, en een leven, die echt van mij voelen.',
+        'Het heeft zich uitbetaald. Vandaag woon ik in Delft met ruim tien jaar ervaring achter me: van bouw- en vastgoedprojecten in Johannesburg tot productontwerp en 3D-visualisatie in Nederland. Een carrière, en een leven, die echt van mij voelen.',
       ],
       skillsKicker: 'Mijn vaardigheden',
       skills: [
@@ -675,7 +675,7 @@ export const ui = {
       whatsappAria: 'Sam Lepley op WhatsApp',
       phoneLabel: 'Telefoon:',
       linkedinAria: 'Sam Lepley op LinkedIn',
-      based: 'Gevestigd in het zuiden van Nederland en op afstand werkzaam door heel Europa.',
+      based: 'Gevestigd in Delft en op afstand werkzaam door heel Europa.',
       formSubject: 'Nieuwe aanvraag via sl3d portfolio (NL)',
       labelName: 'Naam',
       labelEmail: 'E-mail',
