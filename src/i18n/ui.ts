@@ -76,20 +76,20 @@ export const ui = {
       // One entry per slide of HeroSlideshow.astro, in the same order.
       heroSlides: [
         {
-          cap: 'Winter canal street, night renders',
-          alt: 'Two night renders of a snow-covered canal street: a tree wrapped in lights beside a lit street lamp and a bench, and a bicycle against the railing with canal houses behind',
+          cap: 'Outdoor Life Group, black garden screen',
+          alt: 'Black timber garden screen behind a border with grasses and a large planter, shown in summer, autumn and winter',
         },
         {
           cap: '5 Apple Road, drawing and render',
           alt: 'Drawing sheet A101 with the east and north elevations of 5 Apple Road',
         },
         {
-          cap: 'Outdoor Life Group, black garden screen',
-          alt: 'Black timber garden screen behind a border with grasses and a large planter, shown in summer, autumn and winter',
-        },
-        {
           cap: 'Window opener, product renders',
           alt: 'Black spring-loaded window opener on a white background, shown open from both sides and closed from the front',
+        },
+        {
+          cap: 'Winter canal street, night renders',
+          alt: 'Two night renders of a snow-covered canal street: a tree wrapped in lights beside a lit street lamp and a bench, and a bicycle against the railing with canal houses behind',
         },
         {
           cap: 'BCD Travel, office layout drawing',
@@ -455,20 +455,20 @@ export const ui = {
       // Eén regel per dia van HeroSlideshow.astro, in dezelfde volgorde.
       heroSlides: [
         {
-          cap: 'Gracht in de winter, nachtrenders',
-          alt: 'Twee nachtrenders van een besneeuwde gracht: een boom vol lichtjes naast een brandende straatlantaarn en een bank, en een fiets tegen de reling met grachtenpanden erachter',
+          cap: 'Outdoor Life Group, zwart tuinscherm',
+          alt: 'Zwart houten tuinscherm achter een border met siergrassen en een grote plantenbak, in de zomer, de herfst en de winter',
         },
         {
           cap: '5 Apple Road, tekening en render',
           alt: 'Blad A101 met de oost- en noordgevel van 5 Apple Road',
         },
         {
-          cap: 'Outdoor Life Group, zwart tuinscherm',
-          alt: 'Zwart houten tuinscherm achter een border met siergrassen en een grote plantenbak, in de zomer, de herfst en de winter',
-        },
-        {
           cap: 'Raamopener, productrenders',
           alt: 'Zwarte raamopener met veer op een witte achtergrond, geopend van beide kanten en gesloten van voren',
+        },
+        {
+          cap: 'Gracht in de winter, nachtrenders',
+          alt: 'Twee nachtrenders van een besneeuwde gracht: een boom vol lichtjes naast een brandende straatlantaarn en een bank, en een fiets tegen de reling met grachtenpanden erachter',
         },
         {
           cap: 'BCD Travel, tekening kantoorindeling',
