@@ -108,7 +108,9 @@ const shown = await Promise.all(
     // Only the first picture is chosen by the browser, before any script runs; heroFit picks
     // the file for every other one. `sizes` is the box from the CSS (88% x 86% of the 4:3 box
     // on narrow screens, else what the type leaves x 86% of the hero), times 0.875: one step
-    // of the ladder down, so the file the browser fetches always fits the box.
+    // of the ladder down, so the file the browser fetches always fits the box. A touch screen
+    // has no scrollbar taking width from that box, so the sum is exact and 0.885 will do there:
+    // with 0.875, 10 of 35 phone and tablet sizes opened on a file one step under the best.
     const tall = (0.86 * pic.width) / pic.height;
     const narrow = `min(88vw, ${tall.toFixed(3)} * min(75vw, 100svh - 4.1rem))`;
     const wide = `min(0.97 * min(100vw, 1920px) - 2 * clamp(1.5rem, 3vw, 3.5rem) - clamp(21rem, 29vw, 26rem), ${tall.toFixed(3)} * max(34rem, min(56.25vw, 100svh - 4.1rem)))`;
@@ -116,7 +118,12 @@ const shown = await Promise.all(
       ...texts[i],
       src: sharp.src,
       srcset: sharp.srcSet.attribute,
-      sizes: `(max-width: 59.99rem) calc(0.875 * ${narrow}), calc(0.875 * ${wide})`,
+      sizes: [
+        `(max-width: 59.99rem) and (pointer: coarse) calc(0.885 * ${narrow})`,
+        `(max-width: 59.99rem) calc(0.875 * ${narrow})`,
+        `(pointer: coarse) calc(0.885 * ${wide})`,
+        `calc(0.875 * ${wide})`,
+      ].join(', '),
       width: pic.width,
       height: pic.height,
       backdrop: backdrop.src,
@@ -612,6 +619,7 @@ const shown = await Promise.all(
     .hero-slides {
       position: relative;
       inset: auto;
+      width: 100%; /* or the max-height below also narrows the box: half a phone held sideways */
       aspect-ratio: 4 / 3;
       max-height: calc(100svh - var(--hero-top, 4.5rem)); /* never taller than the screen */
       overflow: hidden;
