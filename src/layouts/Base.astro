@@ -109,12 +109,6 @@ const jsonLd = {
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;560;600&family=Inter:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
     <meta name="generator" content={Astro.generator} />
     <!-- Page-specific head tags (e.g. the home page's hero preload). -->
     <slot name="head" />
@@ -136,10 +130,11 @@ const jsonLd = {
     {lang === defaultLang && <script is:inline set:html={langHintGate} />}
     <!-- 2.5D motion layer: GSAP + ScrollTrigger + /motion.js (progressive
          enhancement — see motion.js header). `defer` preserves order and
-         keeps all three off the critical path; if the CDN fails, motion.js
-         no-ops and the legacy .reveal path above stays in charge. -->
-    <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script is:inline defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+         keeps all three off the critical path; if GSAP fails to load,
+         motion.js no-ops and the legacy .reveal path above stays in charge.
+         GSAP 3.12.5 is self-hosted in public/vendor/gsap. -->
+    <script is:inline defer src="/vendor/gsap/gsap.min.js"></script>
+    <script is:inline defer src="/vendor/gsap/ScrollTrigger.min.js"></script>
     <script is:inline defer src="/motion.js"></script>
     <ClientRouter />
   </head>

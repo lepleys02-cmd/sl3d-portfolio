@@ -93,5 +93,5 @@ Rules:
 
 - No git remote / not deployed (Cloudflare Pages or Netlify suggested)
 - Project filters deferred until ~8+ projects
-- Google Fonts are external requests; self-host via @fontsource if desired
+- Fonts and GSAP are self-hosted (public/fonts, public/vendor/gsap): a page load contacts no other service until analytics is accepted
 - Decide which site (this or `D:\sl3d-portfolio`) goes live as the real portfolio
