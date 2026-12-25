@@ -1,0 +1,266 @@
+---
+import { defaultLang, localizePath } from '../i18n/config';
+import type { Lang } from '../i18n/config';
+import { t } from '../i18n/ui';
+
+/**
+ * Consent notice for Google Analytics, in Google's "basic" consent mode:
+ * nothing is requested from Google and no cookie is set until the visitor
+ * accepts. The choice lives in localStorage (`sl3d:consent`); the footer's
+ * "Cookie settings" button (`data-consent="open"`) shows the notice again.
+ *
+ * Both buttons look the same on purpose: refusing must be as easy as
+ * agreeing (Dutch AP guidance on cookie banners).
+ *
+ * Keep section 4 of src/data/privacy.ts in step with what this file does.
+ */
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = defaultLang } = Astro.props;
+const ui = t(lang);
+---
+
+{/* Starts hidden: without JS nothing is measured, so there is nothing to ask. */}
+<aside class="consent" data-consent-bar hidden aria-label={ui.consent.aria}>
+  <div class="wrap inner">
+    <p>
+      {ui.consent.text}
+      <a href={localizePath('/privacy', lang)}>{ui.consent.more}</a>
+    </p>
+    <div class="actions">
+      <button type="button" class="btn btn--secondary" data-consent="denied">
+        {ui.consent.decline}
+      </button>
+      <button type="button" class="btn btn--secondary" data-consent="granted">
+        {ui.consent.accept}
+      </button>
+    </div>
+  </div>
+</aside>
+
+<style>
+  /* Sticky, not fixed: it rides the bottom of the window while you scroll,
+     and at the end of the page it sits below the footer instead of on top of
+     the footer links. Last in <body>, so showing it moves nothing above it. */
+  .consent {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-top: 1px solid var(--ink);
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  /* While the bar shows, keyboard focus must not land underneath it. */
+  :global(html:has([data-consent-bar]:not([hidden]))) {
+    scroll-padding-bottom: 12rem;
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1rem;
+  }
+
+  .consent p {
+    margin: 0;
+    max-width: 88ch;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .consent a {
+    color: var(--accent-ink);
+    border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+
+  .consent a:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  .actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.6rem;
+  }
+
+  .actions .btn {
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.4rem;
+    font-size: 0.88rem;
+    border-color: var(--line-control);
+  }
+
+  /* Upright phones only: stacked on a sideways phone it would fill the screen. */
+  @media (max-width: 640px) and (orientation: portrait) {
+    .inner {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .actions .btn {
+      flex: 1;
+    }
+  }
+
+  /* Sideways phones: tighter, so the bar stays under half the screen. */
+  @media (max-height: 480px) {
+    .inner {
+      gap: 0.5rem 1.25rem;
+      padding-block: 0.6rem;
+    }
+
+    .consent p {
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .actions .btn {
+      padding-inline: 1rem;
+    }
+  }
+</style>
+
+<script>
+  // The ClientRouter swaps <body> on navigation but runs this module once, so
+  // everything hangs off `document` and the bar is looked up fresh each time.
+  const TAG = 'G-1FZ3Y061Z7';
+  const KEY = 'sl3d:consent';
+  // Bump when the notice or what it covers changes: everyone is asked again.
+  const VERSION = '1';
+  const YEAR = 365 * 24 * 60 * 60 * 1000;
+  const w = window as any;
+
+  w.dataLayer = w.dataLayer || [];
+  // Must push the `arguments` object itself: the Google tag ignores arrays.
+  function gtag(..._args: unknown[]) {
+    w.dataLayer.push(arguments);
+  }
+
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+  });
+
+  let loaded = false;
+  // True while the bar is open because the footer button was pressed.
+  let reopened = false;
+
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    gtag('js', new Date());
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${TAG}`;
+    document.head.appendChild(script);
+  }
+
+  const bar = () => document.querySelector<HTMLElement>('[data-consent-bar]');
+
+  // Both forms, because the cookie is set on the domain live and on the bare
+  // host locally.
+  function clearCookies() {
+    for (const cookie of document.cookie.split('; ')) {
+      const name = cookie.split('=')[0];
+      if (!name.startsWith('_ga')) continue;
+      document.cookie = `${name}=; Max-Age=0; path=/`;
+      document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname}`;
+    }
+  }
+
+  // Consent withdrawn while the tag is on the page: silence it and reload, so
+  // the tag is gone. Its cookies go in sync() after the reload, because the
+  // tag rewrites one as the page unloads.
+  function stop() {
+    w[`ga-disable-${TAG}`] = true;
+    location.reload();
+  }
+
+  function sync() {
+    let choice: string | null = null;
+    try {
+      // Stored as choice|version|time. A choice over a year old, or made
+      // under an earlier notice, no longer counts.
+      const [stored, version, at] = (localStorage.getItem(KEY) ?? '').split('|');
+      if (version === VERSION && Date.now() - Number(at) < YEAR) choice = stored;
+    } catch {
+      /* Storage blocked: ask again after a full reload, remember nothing. */
+    }
+    // Declined in another tab, or before coming back with the Back button.
+    if (choice === 'denied' && loaded) return stop();
+    const el = bar();
+    if (el) el.hidden = choice !== null || loaded;
+    if (choice === 'granted') load();
+    // No consent and no tag on the page: nothing of Google's may stay behind.
+    else if (!loaded) clearCookies();
+  }
+
+  document.addEventListener('astro:page-load', sync);
+  // A choice made in another tab, and a page restored by the Back button.
+  window.addEventListener('storage', (event) => event.key === KEY && sync());
+  window.addEventListener('pageshow', (event) => event.persisted && sync());
+  sync();
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const choice = target?.closest<HTMLElement>('[data-consent]')?.dataset.consent;
+    const el = bar();
+
+    if (choice === 'open') {
+      if (!el) return;
+      el.hidden = false;
+      reopened = true;
+      // Keyboard users land on the choice, not three links further on.
+      el.querySelector('button')?.focus();
+      return;
+    }
+
+    if (choice === 'granted' || choice === 'denied') {
+      try {
+        localStorage.setItem(KEY, `${choice}|${VERSION}|${Date.now()}`);
+      } catch {
+        /* Storage blocked: the choice holds for this page only. */
+      }
+      if (el) el.hidden = true;
+      // Hiding the bar drops focus; hand it back to the button that opened it.
+      if (reopened) document.querySelector<HTMLElement>('[data-consent="open"]')?.focus();
+      reopened = false;
+      if (choice === 'granted') load();
+      else if (loaded) stop();
+      return;
+    }
+
+    // The enquiry routes that are not the form. Only measured after consent.
+    if (!loaded) return;
+    const href = target?.closest('a')?.getAttribute('href') ?? '';
+    const method = href.startsWith('mailto:')
+      ? 'email'
+      : href.startsWith('tel:')
+        ? 'phone'
+        : href.includes('wa.me/')
+          ? 'whatsapp'
+          : '';
+    if (method) gtag('event', 'contact_click', { method });
+  });
+
+  document.addEventListener('submit', (event) => {
+    const form = event.target as HTMLFormElement | null;
+    if (loaded && form?.action?.includes('formsubmit.co')) {
+      gtag('event', 'generate_lead', { method: 'form' });
+    }
+  });
+</script>

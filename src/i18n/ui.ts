@@ -31,6 +31,15 @@ export const ui = {
       dismiss: 'Melding sluiten',
     },
 
+    // The Google Analytics consent notice (CookieConsent.astro).
+    consent: {
+      aria: 'Cookie choice',
+      text: 'This site would like to use Google Analytics to count visits and see which pages are read. If you accept, Google receives data about your visit and sets cookies. You can change your choice at any time with Cookie settings at the foot of the page.',
+      more: 'Privacy policy',
+      accept: 'Accept',
+      decline: 'Decline',
+    },
+
     footer: {
       kicker: 'Get in touch',
       headingLead: 'Have a project that needs clarity?',
@@ -40,6 +49,7 @@ export const ui = {
       portfolioPdf: 'Portfolio (PDF)',
       terms: 'Terms & Conditions',
       privacy: 'Privacy',
+      cookies: 'Cookie settings',
     },
 
     marquee: {
@@ -368,11 +378,11 @@ export const ui = {
     privacy: {
       title: 'Privacy Policy | SL3D',
       description:
-        'How sl3d.net handles personal data: contact form, hosting, no tracking.',
+        'How sl3d.net handles personal data: contact form, hosting, visitor statistics by consent.',
       kicker: 'Legal',
       heading: 'Privacy Policy',
       lede:
-        'What this website does — and deliberately does not do — with your data. No analytics, no advertising, no tracking.',
+        'What this website does — and deliberately does not do — with your data. Visitor statistics only with your consent, and no advertising.',
       versionLabel: 'Version',
       entity: 'SL3D — eenmanszaak of Sam Lepley · KVK 42131264',
       crossLangHtml:
@@ -413,6 +423,14 @@ export const ui = {
       dismiss: 'Dismiss',
     },
 
+    consent: {
+      aria: 'Cookiekeuze',
+      text: 'Deze site wil Google Analytics gebruiken om bezoeken te tellen en te zien welke pagina’s worden gelezen. Als je akkoord gaat, ontvangt Google gegevens over je bezoek en worden er cookies geplaatst. Je kunt je keuze altijd wijzigen via Cookie-instellingen onderaan de pagina.',
+      more: 'Privacybeleid',
+      accept: 'Akkoord',
+      decline: 'Weigeren',
+    },
+
     footer: {
       kicker: 'Neem contact op',
       headingLead: 'Heb je een project dat helderheid nodig heeft?',
@@ -422,6 +440,7 @@ export const ui = {
       portfolioPdf: 'Portfolio (pdf)',
       terms: 'Algemene voorwaarden',
       privacy: 'Privacy',
+      cookies: 'Cookie-instellingen',
     },
 
     marquee: {
@@ -750,11 +769,11 @@ export const ui = {
     privacy: {
       title: 'Privacybeleid | SL3D',
       description:
-        'Hoe sl3d.net met persoonsgegevens omgaat: contactformulier, hosting, geen tracking.',
+        'Hoe sl3d.net met persoonsgegevens omgaat: contactformulier, hosting, bezoekstatistieken met toestemming.',
       kicker: 'Juridisch',
       heading: 'Privacybeleid',
       lede:
-        'Wat deze website wel — en bewust niet — met uw gegevens doet. Geen analytics, geen advertenties, geen tracking.',
+        'Wat deze website wel — en bewust niet — met uw gegevens doet. Bezoekstatistieken alleen met uw toestemming, en geen advertenties.',
       versionLabel: 'Versie',
       entity: 'SL3D — eenmanszaak van Sam Lepley · KVK 42131264',
       crossLangHtml:

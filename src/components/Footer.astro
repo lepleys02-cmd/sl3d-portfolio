@@ -36,6 +36,8 @@ const year = new Date().getFullYear();
     <div class="links">
       <a href={localizePath('/terms', lang)}>{ui.footer.terms}</a>
       <a href={localizePath('/privacy', lang)}>{ui.footer.privacy}</a>
+      {/* Reopens the consent notice (CookieConsent.astro listens for it). */}
+      <button type="button" data-consent="open">{ui.footer.cookies}</button>
       <a href="/SL3D-Portfolio.pdf" download>{ui.footer.portfolioPdf}</a>
       <a href="mailto:sam@sl3d.net">sam@sl3d.net</a>
       <a href="https://www.linkedin.com/in/sam-lepley-7389b0180/" target="_blank" rel="noopener">
@@ -99,7 +101,18 @@ const year = new Date().getFullYear();
     gap: 0.5rem 1.75rem;
   }
 
-  .links a:hover {
+  /* A button that reads as one of the links beside it. */
+  .links button {
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .links a:hover,
+  .links button:hover {
     color: var(--accent-ink);
   }
 </style>
